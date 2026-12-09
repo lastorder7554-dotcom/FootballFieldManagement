@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Football Arena (FootballFieldManagement) - CSS Dùng Chung (style.css)
+   ========================================================================== */
+
+:root {
+    /* Bảng màu chuẩn của hệ thống */
+    --color-green-dark: #166534;
+    --color-green-primary: #16A34A;
+    --color-green-hover: #15803D;
+    --color-green-light: #DCFCE7;
+    --color-white: #FFFFFF;
+    --color-bg-light: #F8FAFC;
+    --color-border: #E2E8F0;
+    --color-text-primary: #1E293B;
+    --color-text-secondary: #64748B;
+    --color-warning: #F59E0B;
+    --color-danger: #DC2626;
+    --color-info: #2563EB;
+
+    /* Bí danh tương thích với các trang ở bước trước */
+    --green-primary: var(--color-green-primary);
+    --green-dark: var(--color-green-dark);
+    --green-light: var(--color-green-light);
+    --surface-white: var(--color-white);
+
+    /* Kích thước & hiệu ứng */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.07);
+    --font-base: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--color-green-primary);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+a:hover {
+    color: var(--color-green-dark);
+}
+
+/* Trạng thái focus rõ ràng hỗ trợ bàn phím (Accessibility) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 2px solid var(--color-green-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+/* Tiện ích màu sắc dùng chung */
+.bg-green-primary {
+    background-color: var(--color-green-dark) !important;
+}
+
+.bg-green-soft {
+    background-color: var(--color-green-light) !important;
+}
+
+.bg-surface-light {
+    background-color: var(--color-bg-light) !important;
+}
+
+.text-green-dark {
+    color: var(--color-green-dark) !important;
+}
+
+.text-green-primary {
+    color: var(--color-green-primary) !important;
+}
+
+.text-muted-custom {
+    color: var(--color-text-secondary) !important;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.16);
+    font-size: 1.1rem;
+}
+
+/* Hệ thống nút bấm chuẩn */
+.btn-brand {
+    background-color: var(--color-green-primary);
+    border-color: var(--color-green-primary);
+    color: var(--color-white);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 1.2rem;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-brand:hover,
+.btn-brand:active {
+    background-color: var(--color-green-dark) !important;
+    border-color: var(--color-green-dark) !important;
+    color: var(--color-white) !important;
+}
+
+.btn-brand-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--color-green-primary);
+    color: var(--color-green-dark);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.52rem 1.2rem;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-brand-outline:hover,
+.btn-brand-outline:active {
+    background-color: var(--color-green-light) !important;
+    border-color: var(--color-green-dark) !important;
+    color: var(--color-green-dark) !important;
+}
+
+/* Thẻ Card dùng chung */
+.fa-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fa-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Form nhập liệu */
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: var(--radius-sm);
+    border: 1px solid #CBD5E1;
+    color: var(--color-text-primary);
+    padding: 0.58rem 0.85rem;
+    font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-green-primary);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+/* Bảng dữ liệu chuẩn */
+.fa-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.fa-table thead th {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.85rem 1rem;
+    white-space: nowrap;
+}
+
+.fa-table tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #F1F5F9;
+    color: var(--color-text-primary);
+    font-size: 0.92rem;
+}
+
+/* Breadcrumb dùng chung */
+.fa-breadcrumb {
+    font-size: 0.88rem;
+}
+
+.fa-breadcrumb .breadcrumb-item a {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.fa-breadcrumb .breadcrumb-item a:hover {
+    color: var(--color-green-primary);
+}
+
+.fa-breadcrumb .breadcrumb-item.active {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+/* Alert & Thanh ghi chú dữ liệu minh họa */
+.fa-alert {
+    border-radius: var(--radius-md);
+    border-width: 1px;
+    font-size: 0.93rem;
+}
+
+.demo-notice-bar {
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E40AF;
+    border-radius: var(--radius-md);
+    padding: 0.7rem 1rem;
+    font-size: 0.88rem;
+}
+
+/* Khu vực hiển thị khi không có dữ liệu (Empty State) */
+.empty-state-box {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--color-white);
+    border: 1px dashed #CBD5E1;
+    border-radius: var(--radius-lg);
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-green-light);
+    color: var(--color-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Chuẩn hóa Badge trạng thái hiển thị (Mục 19)
+   Kết hợp cả biểu tượng + chữ tiếng Việt + viền tương phản cao
+   ========================================================================== */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* 1. Trạng thái sân bóng: ACTIVE, MAINTENANCE, INACTIVE */
+.status-field-active,
+.status-booking-completed,
+.status-payment-paid,
+.status-user-active {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.status-field-maintenance,
+.status-booking-pending,
+.status-payment-pending {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+.status-field-inactive,
+.status-user-inactive {
+    background-color: #F1F5F9;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+}
+
+/* 2. Trạng thái đơn đặt sân & thanh toán & tài khoản bổ sung */
+.status-booking-confirmed,
+.status-payment-refunded {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #93C5FD;
+}
+
+.status-booking-cancelled,
+.status-payment-failed,
+.status-user-locked {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+/* Khu vực trang lỗi 403 / 404 / 500 */
+.error-page-card {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 2.75rem 2rem;
+    text-align: center;
+}
+
+.error-code-badge {
+    display: inline-block;
+    font-size: 3.25rem;
+    font-weight: 800;
+    color: var(--color-green-dark);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}

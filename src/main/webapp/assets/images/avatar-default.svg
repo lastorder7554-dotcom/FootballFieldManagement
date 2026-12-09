@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Ảnh đại diện mặc định">
+  <circle cx="60" cy="60" r="60" fill="#DCFCE7"/>
+  <circle cx="60" cy="46" r="20" fill="#166534"/>
+  <path d="M 24 104 C 24 80, 96 80, 96 104" fill="#166534"/>
+</svg>

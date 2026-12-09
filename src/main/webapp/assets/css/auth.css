@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Football Arena - Giao diện Đăng nhập & Đăng ký (auth.css)
+   ========================================================================== */
+
+.auth-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    background-color: var(--color-bg-light);
+}
+
+.auth-card {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2.25rem 2rem;
+}
+
+.auth-card-register {
+    max-width: 580px;
+}
+
+.auth-logo-img {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 0.65rem;
+}
+
+.auth-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+}
+
+/* Nút hiện / ẩn mật khẩu */
+.password-input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.btn-toggle-password {
+    border: 1px solid #CBD5E1;
+    border-left: 0;
+    background-color: var(--color-white);
+    color: var(--color-text-secondary);
+    padding: 0 0.9rem;
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-right-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-toggle-password:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-green-dark);
+}

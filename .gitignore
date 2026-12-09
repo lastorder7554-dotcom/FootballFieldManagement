@@ -1,0 +1,35 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Java compiled files & archives
+*.class
+*.log
+*.jar
+*.war
+*.ear
+
+# Eclipse IDE files
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+
+# IntelliJ IDEA / VS Code (nếu mở thêm bằng công cụ khác)
+.idea/
+*.iml
+.vscode/
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local sensitive configuration (JDBC credentials)
+src/main/resources/database.properties
+database.properties

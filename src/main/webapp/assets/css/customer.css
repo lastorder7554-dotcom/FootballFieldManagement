@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Football Arena - Giao diện Khách hàng (customer.css)
+   ========================================================================== */
+
+/* Thanh điều hướng Khách hàng */
+.fa-customer-navbar {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.fa-brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.fa-brand-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--color-green-dark);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.fa-brand-slogan {
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    display: block;
+}
+
+.fa-customer-navbar .nav-link {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.93rem;
+    padding: 0.48rem 0.8rem !important;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.fa-customer-navbar .nav-link:hover {
+    color: var(--color-green-primary);
+    background-color: var(--color-bg-light);
+}
+
+.fa-customer-navbar .nav-link.active {
+    color: var(--color-green-dark);
+    background-color: var(--color-green-light);
+}
+
+/* Hero Section trên Trang chủ */
+.fa-hero-section {
+    background-color: var(--color-green-dark);
+    color: var(--color-white);
+    padding: 3.75rem 0 5rem;
+    position: relative;
+}
+
+.fa-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: rgba(220, 252, 231, 0.16);
+    color: var(--color-green-light);
+    border: 1px solid rgba(220, 252, 231, 0.32);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.fa-hero-title {
+    font-size: 2.45rem;
+    font-weight: 800;
+    line-height: 1.22;
+    color: var(--color-white);
+}
+
+.fa-hero-desc {
+    color: #E2E8F0;
+    font-size: 1.05rem;
+    max-width: 540px;
+}
+
+.fa-hero-banner-img {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+}
+
+/* Form tìm kiếm sân nhanh */
+.quick-search-wrapper {
+    margin-top: -2.6rem;
+    position: relative;
+    z-index: 5;
+}
+
+.quick-search-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem 1.75rem;
+}
+
+/* Tiêu đề phân mục trên trang khách hàng */
+.section-eyebrow {
+    display: inline-block;
+    background-color: var(--color-green-light);
+    color: var(--color-green-dark);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.section-heading {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: 0.4rem;
+}
+
+/* Thẻ Loại sân & Sân bóng */
+.field-card-thumb {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border-top-left-radius: calc(var(--radius-lg) - 1px);
+    border-top-right-radius: calc(var(--radius-lg) - 1px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.field-type-badge {
+    background-color: var(--color-green-light);
+    color: var(--color-green-dark);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+}
+
+.field-price-text {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-green-dark);
+}
+
+/* 4 bước hướng dẫn đặt sân */
+.booking-step-card {
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+    height: 100%;
+}
+
+.booking-step-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background-color: var(--color-green-light);
+    color: var(--color-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.booking-step-num {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--color-green-primary);
+    color: var(--color-white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ưu điểm dịch vụ */
+.advantage-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background-color: var(--color-green-light);
+    color: var(--color-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+/* Khu vực Call To Action (CTA) */
+.fa-cta-box {
+    background-color: var(--color-green-dark);
+    color: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+}
+
+/* Tiêu đề trang phụ (Danh sách sân, Liên hệ) */
+.page-banner-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.75rem 0;
+}
+
+/* Chân trang Khách hàng (Footer) */
+.fa-customer-footer {
+    background-color: #0F172A;
+    color: #CBD5E1;
+    padding-top: 3.5rem;
+    margin-top: auto;
+}
+
+.fa-customer-footer h5,
+.fa-customer-footer h6 {
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+.fa-footer-links {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.fa-footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.fa-footer-links a {
+    color: #CBD5E1;
+    font-size: 0.92rem;
+}
+
+.fa-footer-links a:hover {
+    color: #86EFAC;
+}
+
+.fa-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.25rem 0;
+    margin-top: 2.5rem;
+    font-size: 0.86rem;
+    color: #94A3B8;
+}

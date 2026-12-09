@@ -1,0 +1,11 @@
+# Cấu hình mẫu kết nối JDBC tới MariaDB (XAMPP)
+# Sao chép file này thành database.properties và điền thông tin thực tế của môi trường local.
+# Hoặc cấu hình thông qua biến môi trường: DB_URL, DB_USERNAME, DB_PASSWORD.
+
+db.driver=org.mariadb.jdbc.Driver
+db.url=jdbc:mariadb://127.0.0.1:3306/quan_ly_san_bong?useUnicode=true&characterEncoding=UTF-8
+db.username=football_app
+db.password=
+
+# Công cụ kiểm tra kết nối CSDL Local (Mặc định tắt = false khi triển khai thực tế)
+app.db.test.enabled=false

@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Football Arena - Giao diện Quản trị viên (admin.css)
+   Dùng chung khung bố cục quản lý hiện đại cho cả Admin & Staff
+   ========================================================================== */
+
+.mgmt-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-bg-light);
+}
+
+/* Sidebar Quản trị màu xanh lá đậm (#166534) */
+.mgmt-sidebar {
+    width: 268px;
+    background-color: var(--color-green-dark);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transition: width 0.22s ease, transform 0.22s ease;
+}
+
+.mgmt-sidebar-brand {
+    height: 64px;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+.mgmt-sidebar-logo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.mgmt-sidebar-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--color-white);
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.mgmt-sidebar-subtitle {
+    font-size: 0.72rem;
+    color: var(--color-green-light);
+    display: block;
+    white-space: nowrap;
+}
+
+.mgmt-sidebar-nav {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1rem 0.75rem 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.mgmt-nav-group-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(220, 252, 231, 0.7);
+    padding: 0.75rem 0.75rem 0.35rem;
+    white-space: nowrap;
+}
+
+.mgmt-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.58rem 0.8rem;
+    margin-bottom: 0.2rem;
+    border-radius: var(--radius-sm);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    white-space: nowrap;
+}
+
+.mgmt-nav-link i {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.mgmt-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--color-white);
+}
+
+.mgmt-nav-link.active {
+    background-color: var(--color-green-primary);
+    color: var(--color-white);
+    font-weight: 600;
+}
+
+.mgmt-soon-pill {
+    margin-left: auto;
+    font-size: 0.65rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--color-green-light);
+}
+
+/* Chế độ thu gọn Sidebar trên máy tính */
+.mgmt-wrapper.sidebar-collapsed .mgmt-sidebar {
+    width: 78px;
+}
+
+.mgmt-wrapper.sidebar-collapsed .mgmt-brand-text,
+.mgmt-wrapper.sidebar-collapsed .mgmt-nav-text,
+.mgmt-wrapper.sidebar-collapsed .mgmt-soon-pill,
+.mgmt-wrapper.sidebar-collapsed .mgmt-nav-group-title {
+    display: none;
+}
+
+.mgmt-wrapper.sidebar-collapsed .mgmt-nav-link {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* Khu vực nội dung chính bên phải */
+.mgmt-main {
+    flex-grow: 1;
+    margin-left: 268px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.22s ease;
+}
+
+.mgmt-wrapper.sidebar-collapsed .mgmt-main {
+    margin-left: 78px;
+}
+
+/* Header Quản trị */
+.mgmt-topbar {
+    height: 64px;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.mgmt-toggle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.mgmt-toggle-btn:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-green-dark);
+}
+
+.mgmt-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-green-light);
+}
+
+.mgmt-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+/* Thẻ thống kê KPI trên Dashboard */
+.kpi-card {
+    padding: 1.35rem;
+    height: 100%;
+}
+
+.kpi-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.kpi-icon-green {
+    background-color: var(--color-green-light);
+    color: var(--color-green-dark);
+}
+
+.kpi-icon-blue {
+    background-color: #DBEAFE;
+    color: var(--color-info);
+}
+
+.kpi-icon-amber {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.kpi-icon-red {
+    background-color: #FEE2E2;
+    color: var(--color-danger);
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+}
+
+.kpi-label {
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+/* Vùng hiển thị biểu đồ Chart.js */
+.chart-container-box {
+    position: relative;
+    height: 290px;
+    width: 100%;
+}
+
+/* Nút thao tác nhanh trên Dashboard */
+.quick-action-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-align: left;
+    width: 100%;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.quick-action-tile:hover {
+    border-color: var(--color-green-primary);
+    background-color: #F0FDF4;
+    color: var(--color-green-dark);
+}
+
+.quick-action-tile i {
+    font-size: 1.25rem;
+    color: var(--color-green-primary);
+}
+
+/* Chân trang Quản trị */
+.mgmt-footer {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    padding: 0.9rem 1.5rem;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+}
+
+/* Lớp nền mờ khi mở Sidebar Offcanvas trên điện thoại */
+.mgmt-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    z-index: 1035;
+}

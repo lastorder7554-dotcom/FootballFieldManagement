@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-label="Hình ảnh sân bóng minh họa">
+  <rect width="600" height="360" fill="#166534"/>
+  <rect x="18" y="18" width="564" height="324" rx="12" fill="#16A34A"/>
+
+  <!-- Sọc cỏ sân bóng -->
+  <rect x="74" y="18" width="56" height="324" fill="#15803D" opacity="0.4"/>
+  <rect x="186" y="18" width="56" height="324" fill="#15803D" opacity="0.4"/>
+  <rect x="298" y="18" width="56" height="324" fill="#15803D" opacity="0.4"/>
+  <rect x="410" y="18" width="56" height="324" fill="#15803D" opacity="0.4"/>
+  <rect x="522" y="18" width="60" height="324" fill="#15803D" opacity="0.4"/>
+
+  <!-- Vạch kẻ sân -->
+  <rect x="44" y="42" width="512" height="276" rx="4" fill="none" stroke="#DCFCE7" stroke-width="3"/>
+  <line x1="300" y1="42" x2="300" y2="318" stroke="#DCFCE7" stroke-width="3"/>
+  <circle cx="300" cy="180" r="46" fill="none" stroke="#DCFCE7" stroke-width="3"/>
+  <circle cx="300" cy="180" r="4" fill="#FFFFFF"/>
+
+  <rect x="44" y="106" width="76" height="148" fill="none" stroke="#DCFCE7" stroke-width="3"/>
+  <rect x="480" y="106" width="76" height="148" fill="none" stroke="#DCFCE7" stroke-width="3"/>
+
+  <!-- Biểu tượng bóng ở tâm sân -->
+  <circle cx="300" cy="180" r="18" fill="#FFFFFF" opacity="0.95"/>
+  <polygon points="300,170 308,176 305,186 295,186 292,176" fill="#166534"/>
+</svg>

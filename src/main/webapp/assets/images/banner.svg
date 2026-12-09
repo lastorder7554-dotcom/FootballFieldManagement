@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" role="img" aria-label="Minh họa sân bóng Football Arena">
+  <!-- Nền khung minh họa -->
+  <rect x="10" y="10" width="660" height="420" rx="24" fill="#166534"/>
+  <rect x="28" y="28" width="624" height="384" rx="18" fill="#16A34A"/>
+
+  <!-- Các dải cỏ sân bóng -->
+  <rect x="88" y="28" width="64" height="384" fill="#15803D" opacity="0.45"/>
+  <rect x="216" y="28" width="64" height="384" fill="#15803D" opacity="0.45"/>
+  <rect x="344" y="28" width="64" height="384" fill="#15803D" opacity="0.45"/>
+  <rect x="472" y="28" width="64" height="384" fill="#15803D" opacity="0.45"/>
+
+  <!-- Đường biên sân chính -->
+  <rect x="56" y="54" width="568" height="332" rx="6" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+
+  <!-- Vạch giữa sân & vòng tròn trung tâm -->
+  <line x1="340" y1="54" x2="340" y2="386" stroke="#FFFFFF" stroke-width="3.5"/>
+  <circle cx="340" cy="220" r="56" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  <circle cx="340" cy="220" r="5" fill="#FFFFFF"/>
+
+  <!-- Khu vực cấm địa bên trái -->
+  <rect x="56" y="128" width="92" height="184" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  <rect x="56" y="172" width="38" height="96" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="122" cy="220" r="3.5" fill="#FFFFFF"/>
+  <path d="M 148 184 A 46 46 0 0 1 148 256" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Khu vực cấm địa bên phải -->
+  <rect x="532" y="128" width="92" height="184" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  <rect x="586" y="172" width="38" height="96" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="558" cy="220" r="3.5" fill="#FFFFFF"/>
+  <path d="M 532 184 A 46 46 0 0 0 532 256" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Cung phạt góc -->
+  <path d="M 56 70 A 16 16 0 0 0 72 54" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M 608 54 A 16 16 0 0 0 624 70" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M 56 370 A 16 16 0 0 1 72 386" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M 608 386 A 16 16 0 0 1 624 370" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Thẻ thông tin trực quan nổi phía trên sân -->
+  <rect x="410" y="74" width="194" height="58" rx="12" fill="#FFFFFF" opacity="0.96"/>
+  <circle cx="436" cy="103" r="13" fill="#DCFCE7"/>
+  <circle cx="436" cy="103" r="6" fill="#16A34A"/>
+  <rect x="458" y="90" width="96" height="10" rx="5" fill="#1E293B"/>
+  <rect x="458" y="107" width="126" height="8" rx="4" fill="#64748B" opacity="0.6"/>
+
+  <!-- Thẻ khung giờ phía dưới -->
+  <rect x="76" y="310" width="184" height="56" rx="12" fill="#FFFFFF" opacity="0.96"/>
+  <rect x="94" y="325" width="76" height="10" rx="5" fill="#166534"/>
+  <rect x="94" y="342" width="140" height="8" rx="4" fill="#64748B" opacity="0.6"/>
+</svg>
