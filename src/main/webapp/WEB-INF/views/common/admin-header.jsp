@@ -53,16 +53,16 @@
                         <div class="fw-bold small lh-sm text-dark">
                             <c:out value="${sessionScope.authUser.fullName}" />
                         </div>
-                        <span class="text-muted" style="font-size: 0.72rem;">
-                            <c:out value="${sessionScope.authUser.roleDisplayName}" /> (<c:out value="${sessionScope.authUser.roleCode}" />)
-                        </span>
+                        <span class="text-muted" style="font-size: 0.72rem;">Quản trị viên</span>
                     </div>
                     <i class="bi bi-chevron-down small text-secondary"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                     <li class="px-3 py-2 border-bottom">
                         <div class="fw-bold small text-dark"><c:out value="${sessionScope.authUser.fullName}" /></div>
-                        <div class="text-muted" style="font-size: 0.75rem;">@<c:out value="${sessionScope.authUser.username}" /></div>
+                        <div class="text-muted" style="font-size: 0.75rem;">
+                            @<c:out value="${sessionScope.authUser.username}" /> &bull; Quản trị viên
+                        </div>
                     </li>
                     <li>
                         <a class="dropdown-item" href="#" data-pending-feature="Thông tin cá nhân">
@@ -70,8 +70,13 @@
                         </a>
                     </li>
                     <li>
+                        <a class="dropdown-item" href="#" data-pending-feature="Đổi mật khẩu">
+                            <i class="bi bi-key me-2"></i>Đổi mật khẩu
+                        </a>
+                    </li>
+                    <li>
                         <a class="dropdown-item" href="${pageContext.request.contextPath}/home">
-                            <i class="bi bi-globe2 me-2"></i>Xem giao diện Khách hàng
+                            <i class="bi bi-globe2 me-2"></i>Về trang chủ công khai
                         </a>
                     </li>
                     <li><hr class="dropdown-divider"></li>

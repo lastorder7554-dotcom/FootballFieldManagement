@@ -18,13 +18,14 @@
                     <i class="bi bi-exclamation-triangle-fill"></i>
                 </div>
                 <div class="error-code-badge" style="color: var(--color-danger);">500</div>
-                <h1 class="h4 fw-bold mb-2">Đã xảy ra lỗi hệ thống</h1>
+                <h1 class="h4 fw-bold mb-2">Hệ thống đang gặp sự cố. Vui lòng thử lại sau.</h1>
                 <p class="text-muted-custom small mb-4">
-                    Hệ thống tạm thời gặp sự cố trong quá trình xử lý yêu cầu. Vui lòng thử lại sau ít phút hoặc quay về trang chủ.
+                    Yêu cầu tạm thời chưa thể hoàn tất. Bạn có thể quay về trang chủ và thực hiện lại thao tác sau ít phút.
                 </p>
+
                 <div class="d-flex flex-wrap justify-content-center gap-2">
                     <a href="${pageContext.request.contextPath}/home" class="btn btn-brand px-4">
-                        <i class="bi bi-house-door me-1"></i>Quay lại trang chủ
+                        <i class="bi bi-house-door me-1"></i>Quay về trang chủ
                     </a>
                 </div>
             </div>

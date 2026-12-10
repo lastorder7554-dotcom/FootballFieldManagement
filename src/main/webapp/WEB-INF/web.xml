@@ -21,10 +21,10 @@
     </session-config>
 
     <!-- ====================================================================
-         Khai báo và sắp xếp thứ tự thực thi Filter tường minh:
+         Thứ tự thực thi Filter bắt buộc:
          1. EncodingFilter       -> Thiết lập UTF-8 cho toàn bộ request
-         2. AuthenticationFilter -> Xác minh phiên đăng nhập & trạng thái ACTIVE
-         3. AuthorizationFilter  -> Kiểm tra vai trò truy cập (/admin/*, /staff/*, /customer/*)
+         2. AuthenticationFilter -> Xác minh đăng nhập, trạng thái ACTIVE & đồng bộ vai trò từ CSDL
+         3. AuthorizationFilter  -> Kiểm soát phân quyền RBAC trên các vùng URL bảo vệ
          ==================================================================== -->
 
     <filter>
@@ -42,9 +42,17 @@
     </filter>
     <filter-mapping>
         <filter-name>AuthenticationFilter</filter-name>
+        <url-pattern>/admin</url-pattern>
         <url-pattern>/admin/*</url-pattern>
+        <url-pattern>/staff</url-pattern>
         <url-pattern>/staff/*</url-pattern>
+        <url-pattern>/customer</url-pattern>
         <url-pattern>/customer/*</url-pattern>
+        <url-pattern>/booking</url-pattern>
+        <url-pattern>/booking/*</url-pattern>
+        <url-pattern>/profile</url-pattern>
+        <url-pattern>/profile/*</url-pattern>
+        <url-pattern>/change-password</url-pattern>
     </filter-mapping>
 
     <filter>
@@ -53,9 +61,17 @@
     </filter>
     <filter-mapping>
         <filter-name>AuthorizationFilter</filter-name>
+        <url-pattern>/admin</url-pattern>
         <url-pattern>/admin/*</url-pattern>
+        <url-pattern>/staff</url-pattern>
         <url-pattern>/staff/*</url-pattern>
+        <url-pattern>/customer</url-pattern>
         <url-pattern>/customer/*</url-pattern>
+        <url-pattern>/booking</url-pattern>
+        <url-pattern>/booking/*</url-pattern>
+        <url-pattern>/profile</url-pattern>
+        <url-pattern>/profile/*</url-pattern>
+        <url-pattern>/change-password</url-pattern>
     </filter-mapping>
 
     <!-- Cấu hình các trang thông báo lỗi thân thiện (không lộ stack trace hoặc đường dẫn nội bộ) -->

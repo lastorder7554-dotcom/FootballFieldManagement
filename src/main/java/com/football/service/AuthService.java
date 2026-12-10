@@ -1,5 +1,6 @@
 package com.football.service;
 
+import com.football.constant.RoleConstants;
 import com.football.dao.RoleDAO;
 import com.football.dao.UserDAO;
 import com.football.dao.UserDAO.UserAuthRecord;
@@ -186,7 +187,7 @@ public class AuthService {
             }
 
             // Tìm vai trò CUSTOMER từ bảng roles (không viết cứng role_id)
-            Role customerRole = roleDAO.findByCode("CUSTOMER");
+            Role customerRole = roleDAO.findByCode(RoleConstants.CUSTOMER);
             if (customerRole == null) {
                 return RegistrationResult.systemFailure(
                         "Hệ thống chưa được cấu hình vai trò Khách hàng. Vui lòng liên hệ quản trị viên.");
@@ -281,6 +282,9 @@ public class AuthService {
             }
             if (!"ACTIVE".equalsIgnoreCase(status)) {
                 return LoginResult.fail("Tài khoản hiện không đủ điều kiện đăng nhập.");
+            }
+            if (!RoleConstants.isValidRole(record.getRoleCode())) {
+                return LoginResult.fail("Vai trò tài khoản không hợp lệ. Vui lòng liên hệ quản trị viên.");
             }
 
             return LoginResult.ok(record.toAuthUser());

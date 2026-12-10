@@ -1,5 +1,6 @@
 package com.football.model;
 
+import com.football.constant.RoleConstants;
 import java.io.Serializable;
 
 /**
@@ -61,10 +62,10 @@ public class AuthUser implements Serializable {
      * Tên vai trò tiếng Việt phục vụ hiển thị trên thanh điều hướng và Dashboard.
      */
     public String getRoleDisplayName() {
-        if ("ADMIN".equalsIgnoreCase(roleCode)) {
+        if (RoleConstants.ADMIN.equalsIgnoreCase(roleCode)) {
             return "Quản trị viên";
         }
-        if ("STAFF".equalsIgnoreCase(roleCode)) {
+        if (RoleConstants.STAFF.equalsIgnoreCase(roleCode)) {
             return "Nhân viên";
         }
         return "Khách hàng";

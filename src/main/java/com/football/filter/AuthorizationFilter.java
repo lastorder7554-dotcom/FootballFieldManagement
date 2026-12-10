@@ -1,6 +1,9 @@
 package com.football.filter;
 
+import com.football.config.SecurityConfig;
+import com.football.constant.PermissionConstants;
 import com.football.model.AuthUser;
+import com.football.util.PermissionUtil;
 import com.football.util.SessionUtil;
 import java.io.IOException;
 import javax.servlet.Filter;
@@ -13,8 +16,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * Filter kiểm tra phân quyền vai trò phía Server cho các khu vực được bảo vệ.
- * Thực thi ngay sau AuthenticationFilter theo thứ tự cấu hình trong web.xml.
+ * Filter kiểm soát phân quyền truy cập theo vai trò và quyền nghiệp vụ (RBAC) ở phía Server.
+ * Thực thi ngay sau AuthenticationFilter đối với cả phương thức GET, POST và các phương thức HTTP khác.
+ * Người dùng đã đăng nhập nhưng không đủ quyền sẽ nhận mã HTTP 403 (không chuyển hướng về /login).
  */
 public class AuthorizationFilter implements Filter {
 
@@ -30,31 +34,54 @@ public class AuthorizationFilter implements Filter {
 
         AuthUser currentUser = SessionUtil.getCurrentUser(httpRequest);
         if (currentUser == null) {
-            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
+            String loginPath = SecurityConfig.sanitizeInternalPath("/login", "/login");
+            httpResponse.sendRedirect(httpRequest.getContextPath() + loginPath);
             return;
         }
 
         String contextPath = httpRequest.getContextPath();
-        String relativePath = httpRequest.getRequestURI().substring(contextPath.length());
-        String roleCode = currentUser.getRoleCode();
+        String rawRelativePath = httpRequest.getRequestURI().substring(contextPath.length());
+        String normalizedPath = normalizeRelativePath(rawRelativePath);
 
-        boolean authorized = false;
-        if (relativePath.startsWith("/admin/") || "/admin".equals(relativePath)) {
-            authorized = "ADMIN".equalsIgnoreCase(roleCode);
-        } else if (relativePath.startsWith("/staff/") || "/staff".equals(relativePath)) {
-            authorized = "STAFF".equalsIgnoreCase(roleCode);
-        } else if (relativePath.startsWith("/customer/") || "/customer".equals(relativePath)) {
-            authorized = "CUSTOMER".equalsIgnoreCase(roleCode);
-        } else {
-            authorized = true;
-        }
-
-        if (!authorized) {
+        // 1. Kiểm tra quyền truy cập phân vùng URL theo vai trò (Mặc định từ chối nếu không khớp)
+        boolean zoneAuthorized = SecurityConfig.isAuthorizedForPath(normalizedPath, currentUser.getRoleCode());
+        if (!zoneAuthorized) {
             httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
 
+        // 2. Kiểm tra bổ sung quyền nghiệp vụ nền tảng đối với các điểm cuối dùng chung nhiều vai trò
+        if (normalizedPath.equals(SecurityConfig.PROFILE_PATH)
+                || normalizedPath.startsWith(SecurityConfig.PROFILE_PATH + "/")) {
+            if (!PermissionUtil.hasPermission(httpRequest, PermissionConstants.PROFILE_VIEW)) {
+                httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+        } else if (normalizedPath.equals(SecurityConfig.CHANGE_PASSWORD_PATH)) {
+            if (!PermissionUtil.hasPermission(httpRequest, PermissionConstants.PASSWORD_CHANGE)) {
+                httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+        } else if (normalizedPath.equals(SecurityConfig.BOOKING_PREFIX)
+                || normalizedPath.startsWith(SecurityConfig.BOOKING_PREFIX + "/")) {
+            if (!PermissionUtil.hasPermission(httpRequest, PermissionConstants.BOOKING_CREATE)) {
+                httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+        }
+
         chain.doFilter(request, response);
+    }
+
+    private String normalizeRelativePath(String path) {
+        if (path == null || path.isEmpty()) {
+            return "/";
+        }
+        String cleaned = path.replaceAll("/{2,}", "/");
+        if (cleaned.length() > 1 && cleaned.endsWith("/")) {
+            cleaned = cleaned.substring(0, cleaned.length() - 1);
+        }
+        return cleaned;
     }
 
     @Override

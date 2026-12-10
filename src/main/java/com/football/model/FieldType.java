@@ -1,11 +1,14 @@
 package com.football.model;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Thực thể ánh xạ bảng field_types (Loại sân bóng).
  */
 public class FieldType {
+
+    private static final DateTimeFormatter DISPLAY_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private Integer id;
     private String name;
@@ -83,6 +86,20 @@ public class FieldType {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    /**
+     * Định dạng ngày tạo thân thiện cho JSTL EL (tránh lỗi fmt:formatDate với LocalDateTime).
+     */
+    public String getCreatedAtFormatted() {
+        return createdAt != null ? createdAt.format(DISPLAY_FMT) : "";
+    }
+
+    /**
+     * Định dạng ngày cập nhật thân thiện cho JSTL EL.
+     */
+    public String getUpdatedAtFormatted() {
+        return updatedAt != null ? updatedAt.format(DISPLAY_FMT) : "";
     }
 
     @Override

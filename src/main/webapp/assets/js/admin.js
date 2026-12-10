@@ -99,4 +99,92 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     }
+
+    // 3. Gắn dữ liệu vào Modal xác nhận xóa loại sân bóng
+    function populateDeleteFieldTypeModal(triggerBtn) {
+        if (!triggerBtn) {
+            return;
+        }
+        const idInput = document.getElementById("deleteFieldTypeId");
+        const nameLabel = document.getElementById("deleteFieldTypeName");
+        if (idInput) {
+            idInput.value = triggerBtn.getAttribute("data-ft-id") || "";
+        }
+        if (nameLabel) {
+            nameLabel.textContent = triggerBtn.getAttribute("data-ft-name") || "";
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#deleteFieldTypeModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateDeleteFieldTypeModal(btn);
+        });
+    });
+
+    const deleteFieldTypeModal = document.getElementById("deleteFieldTypeModal");
+    if (deleteFieldTypeModal) {
+        deleteFieldTypeModal.addEventListener("show.bs.modal", function (event) {
+            populateDeleteFieldTypeModal(event.relatedTarget);
+        });
+    }
+
+    // 4. Gắn dữ liệu vào Modal xác nhận thay đổi trạng thái loại sân bóng
+    function populateToggleStatusModal(triggerBtn) {
+        if (!triggerBtn) {
+            return;
+        }
+        const idInput = document.getElementById("toggleFieldTypeId");
+        const nameLabel = document.getElementById("toggleFieldTypeName");
+        const targetStatusLabel = document.getElementById("toggleFieldTypeTargetStatus");
+        const currentStatus = triggerBtn.getAttribute("data-ft-status") || "ACTIVE";
+
+        if (idInput) {
+            idInput.value = triggerBtn.getAttribute("data-ft-id") || "";
+        }
+        if (nameLabel) {
+            nameLabel.textContent = triggerBtn.getAttribute("data-ft-name") || "";
+        }
+        if (targetStatusLabel) {
+            targetStatusLabel.textContent = currentStatus === "ACTIVE"
+                ? "Ngừng hoạt động"
+                : "Đang hoạt động";
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#toggleStatusModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateToggleStatusModal(btn);
+        });
+    });
+
+    const toggleStatusModal = document.getElementById("toggleStatusModal");
+    if (toggleStatusModal) {
+        toggleStatusModal.addEventListener("show.bs.modal", function (event) {
+            populateToggleStatusModal(event.relatedTarget);
+        });
+    }
+
+    // 5. Hỗ trợ kiểm tra biểu mẫu phía Client cho các trang quản trị (Server luôn kiểm tra lại)
+    document.querySelectorAll('form[data-admin-validate="true"]').forEach(function (form) {
+        form.querySelectorAll(".form-control.is-invalid, .form-select.is-invalid").forEach(function (fieldEl) {
+            fieldEl.addEventListener("input", function () {
+                fieldEl.classList.remove("is-invalid");
+            });
+            fieldEl.addEventListener("change", function () {
+                fieldEl.classList.remove("is-invalid");
+            });
+        });
+
+        form.addEventListener("submit", function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+                form.classList.add("was-validated");
+                const firstInvalid = form.querySelector(":invalid");
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+            }
+        });
+    });
 });

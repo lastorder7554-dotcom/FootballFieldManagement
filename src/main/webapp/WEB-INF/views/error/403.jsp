@@ -18,18 +18,40 @@
                     <i class="bi bi-shield-lock-fill"></i>
                 </div>
                 <div class="error-code-badge">403</div>
-                <h1 class="h4 fw-bold mb-2">Không có quyền truy cập</h1>
+                <h1 class="h4 fw-bold mb-2">Bạn không có quyền truy cập chức năng này.</h1>
                 <p class="text-muted-custom small mb-4">
-                    Tài khoản hiện tại của bạn không được cấp quyền truy cập vào khu vực này.
-                    Vui lòng đăng nhập bằng tài khoản phù hợp hoặc quay về trang chủ.
+                    Vai trò tài khoản hiện tại của bạn không được cấp quyền sử dụng khu vực hoặc thao tác vừa yêu cầu.
                 </p>
+
                 <div class="d-flex flex-wrap justify-content-center gap-2">
-                    <a href="${pageContext.request.contextPath}/home" class="btn btn-brand px-4">
-                        <i class="bi bi-house-door me-1"></i>Quay lại trang chủ
-                    </a>
-                    <a href="${pageContext.request.contextPath}/login" class="btn btn-brand-outline px-4">
-                        Đăng nhập
-                    </a>
+                    <c:choose>
+                        <c:when test="${not empty sessionScope.authUser and sessionScope.authUser.roleCode == 'ADMIN'}">
+                            <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn btn-brand px-4">
+                                <i class="bi bi-speedometer2 me-1"></i>Về Bảng điều khiển Admin
+                            </a>
+                            <a href="${pageContext.request.contextPath}/home" class="btn btn-brand-outline px-4">
+                                Về trang chủ
+                            </a>
+                        </c:when>
+                        <c:when test="${not empty sessionScope.authUser and sessionScope.authUser.roleCode == 'STAFF'}">
+                            <a href="${pageContext.request.contextPath}/staff/dashboard" class="btn btn-brand px-4">
+                                <i class="bi bi-grid-1x2 me-1"></i>Về Bảng điều khiển Nhân viên
+                            </a>
+                            <a href="${pageContext.request.contextPath}/home" class="btn btn-brand-outline px-4">
+                                Về trang chủ
+                            </a>
+                        </c:when>
+                        <c:otherwise>
+                            <a href="${pageContext.request.contextPath}/home" class="btn btn-brand px-4">
+                                <i class="bi bi-house-door me-1"></i>Quay về trang chủ
+                            </a>
+                            <c:if test="${empty sessionScope.authUser}">
+                                <a href="${pageContext.request.contextPath}/login" class="btn btn-brand-outline px-4">
+                                    Đăng nhập
+                                </a>
+                            </c:if>
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </div>
         </div>

@@ -94,9 +94,9 @@ src/main/webapp/
 
 ---
 
-## 4. Xác thực người dùng (Prompt 04)
+## 4. Xác thực & Phân quyền người dùng RBAC (Prompt 04 – 05)
 
-### 4.1. Danh sách URL
+### 4.1. Danh sách URL & Phân vùng bảo vệ
 
 | Đường dẫn (theo Context Path) | Phương thức | Quyền truy cập | Mô tả |
 | :--- | :--- | :--- | :--- |
@@ -105,21 +105,24 @@ src/main/webapp/
 | `/login` | GET, POST | Công khai | Đăng nhập (POST kèm CSRF token) |
 | `/register` | GET, POST | Công khai | Đăng ký khách hàng (luôn là `CUSTOMER`) |
 | `/logout` | POST | Đã đăng nhập | Đăng xuất (GET không có tác dụng, cần CSRF token) |
-| `/admin/dashboard` | GET | Chỉ `ADMIN` | Bảng điều khiển quản trị |
-| `/staff/dashboard` | GET | Chỉ `STAFF` | Bảng điều khiển nhân viên |
+| `/admin/*` (`/admin/dashboard`, `/admin/field-types`) | GET, POST | Chỉ `ADMIN` | Phân vùng Quản trị viên (Bảng điều khiển & Quản lý loại sân bóng) |
+| `/staff/*` (`/staff/dashboard`) | GET, POST | Chỉ `STAFF` | Phân vùng Nhân viên vận hành sân |
+| `/customer/*` | GET, POST | Chỉ `CUSTOMER` | Khu vực đơn đặt sân & lịch sử của khách hàng |
+| `/booking/*`, `/profile/*`, `/change-password` | GET, POST | Đã đăng nhập (theo quyền RBAC) | Đặt sân, hồ sơ cá nhân & đổi mật khẩu (chuẩn bị cho bước sau) |
 | `/database-test` | GET | Chỉ localhost, bật bằng cấu hình | Kiểm tra kết nối CSDL |
 
 Cơ chế xem trước giao diện `/ui-preview` của Prompt 03 **đã được gỡ bỏ hoàn toàn** (truy cập sẽ trả về 404).
 
-### 4.2. Vai trò và điều hướng sau đăng nhập
+### 4.2. Vai trò, Ma trận quyền RBAC và Điều hướng
 
-| Vai trò | Điều hướng | Ghi chú |
-| :--- | :--- | :--- |
-| `ADMIN` | `/admin/dashboard` | Do quản trị tạo sẵn, không đăng ký công khai |
-| `STAFF` | `/staff/dashboard` | Do quản trị cấp, không đăng ký công khai |
-| `CUSTOMER` | `/home` | Mọi tài khoản đăng ký công khai đều là `CUSTOMER` |
+| Vai trò (`RoleConstants`) | Điều hướng mặc định | Số quyền (`PermissionConstants`) | Phạm vi chính |
+| :--- | :--- | :---: | :--- |
+| `ADMIN` | `/admin/dashboard` | **36 / 36** | Toàn quyền hệ thống, cấu hình sân/giá, tài khoản & thống kê doanh thu |
+| `STAFF` | `/staff/dashboard` | **15 / 36** | Vận hành lịch sân, tạo/xác nhận/hủy đơn, khách hàng & xử lý thanh toán |
+| `CUSTOMER` | `/home` | **10 / 36** | Xem sân/giá, đặt sân, xem/hủy đơn của chính mình & hồ sơ cá nhân |
 
-Vai trò luôn được đọc từ CSDL (bảng `roles`), không lấy từ dữ liệu form. Chỉ tài khoản `ACTIVE` mới đăng nhập được; `INACTIVE` và `LOCKED` bị từ chối (thông báo trạng thái chỉ hiện sau khi đã nhập đúng mật khẩu).
+- Vai trò và trạng thái tài khoản (`ACTIVE`) được `AuthenticationFilter` đối chiếu trực tiếp với MariaDB trên mỗi request bảo vệ: tài khoản bị chuyển sang `LOCKED`/`INACTIVE` sẽ bị thu hồi phiên ngay lập tức; vai trò bị thay đổi trong CSDL sẽ được đồng bộ tức thời mà không giữ quyền cũ.
+- Người dùng đã đăng nhập nhưng truy cập trái phân vùng/thiếu quyền nhận mã **HTTP 403** (`WEB-INF/views/error/403.jsp`).
 
 ### 4.3. Tài khoản thử nghiệm (chỉ dùng khi phát triển)
 
@@ -136,21 +139,21 @@ Vai trò luôn được đọc từ CSDL (bảng `roles`), không lấy từ d�
 - **BCrypt:** `PasswordUtil` băm mật khẩu với work factor 12; từ chối mật khẩu quá 72 byte UTF-8 (không cắt ngắn). Các tài khoản mẫu cũ dùng cost 10 vẫn xác thực bình thường.
 - **HttpSession:** thuộc tính `authUser` (đối tượng `AuthUser`, không chứa mật khẩu/hash); đổi Session ID khi đăng nhập (chống Session Fixation); hết hạn sau 30 phút; cookie `HttpOnly`, chỉ dùng cookie để theo dõi phiên.
 - **CSRF:** token ngẫu nhiên (`SecureRandom`) lưu trong Session, bắt buộc trong form đăng nhập, đăng ký, đăng xuất; sai token trả HTTP 403.
-- **Filter (thứ tự trong `web.xml`):** `EncodingFilter` → `AuthenticationFilter` (kiểm tra phiên và tài khoản còn `ACTIVE` trong CSDL) → `AuthorizationFilter` (`/admin/*` cho ADMIN, `/staff/*` cho STAFF, `/customer/*` cho CUSTOMER).
-- **Khác:** `PreparedStatement` cho mọi truy vấn, `c:out` khi hiển thị dữ liệu, `Cache-Control: no-store` cho trang bảo vệ, giới hạn đăng nhập sai (6 lần/5 phút theo IP + tên đăng nhập, tạm chặn 1 phút, không khóa tài khoản trong CSDL).
+- **RBAC hai lớp (`web.xml` + `PermissionService`):** `EncodingFilter` → `AuthenticationFilter` → `AuthorizationFilter` (`SecurityConfig`), kết hợp `PermissionUtil` kiểm tra quyền nghiệp vụ và quyền sở hữu tài nguyên (`isResourceOwner`) tại Servlet/Service.
+- **Khác:** `PreparedStatement` cho mọi truy vấn, `c:out` khi hiển thị dữ liệu, `Cache-Control: no-store` cho trang bảo vệ, chống Open Redirect (`SecurityConfig.sanitizeInternalPath`), giới hạn đăng nhập sai (6 lần/5 phút theo IP + tên đăng nhập).
 
-Chi tiết luồng xử lý xem [docs/authentication.md](docs/authentication.md).
+Chi tiết luồng xác thực xem [docs/authentication.md](docs/authentication.md), ma trận phân quyền RBAC xem [docs/authorization.md](docs/authorization.md) và đặc tả Quản lý loại sân bóng xem [docs/field-type-management.md](docs/field-type-management.md).
 
 ### 4.5. Kết quả kiểm thử (đã chạy thực tế)
 
-Bộ kiểm thử HTTP tự động chạy trên Tomcat 9 (cổng 8088) và MariaDB thật: **TC01–TC30 đều đạt** (cùng kiểm tra bổ sung giới hạn đăng nhập sai). Dữ liệu kiểm thử tạm (`tc_test_*`) đã được xóa, CSDL còn đúng 8 tài khoản mẫu. TC20 được kiểm chứng bằng kiểm tra lớp `AuthUser` (không có trường mật khẩu/hash) và HTML không chứa hash.
+- **Prompt 04 (Xác thực):** **30/30** kịch bản `TC01–TC30` đạt trên Tomcat 9 và MariaDB.
+- **Prompt 05 (Phân quyền RBAC):** **20/20** kịch bản `TC01–TC20` đạt (gồm kiểm thử trình duyệt thực tế cho `TC01–TC18` và kiểm thử đơn vị Java 17 cho `TC19–TC20`).
+- **Prompt 06 (Quản lý loại sân bóng – `/admin/field-types`):** Đã hoàn thành CRUD đầy đủ, tìm kiếm theo từ khóa, lọc trạng thái, phân trang `10` bản ghi/trang, đổi trạng thái và bảo vệ xóa khi đang được sân bóng sử dụng; đạt kiểm thử tích hợp trình duyệt + Tomcat 9 + MariaDB (`TC01–TC25`, riêng `TC23` xác minh qua mã nguồn + unit check `CsrfUtil`). Dữ liệu kiểm thử tạm đã được dọn sạch, CSDL giữ nguyên dữ liệu mẫu ban đầu.
 
 ### 4.6. Chức năng chưa triển khai
 
 - Quên mật khẩu, OTP, đăng nhập mạng xã hội, xác thực hai yếu tố.
-- Chỉnh sửa thông tin cá nhân, đổi mật khẩu, quản lý tài khoản nâng cao.
-- Ma trận phân quyền chi tiết cho toàn bộ chức năng nghiệp vụ (dự kiến Prompt 05).
-- Truy vấn danh sách sân, đặt sân, thanh toán, thống kê thực tế; các dashboard vẫn hiển thị số liệu minh họa có ghi chú.
+- Triển khai CRUD quản lý sân bóng, khung giờ, bảng giá, đặt sân, thanh toán, quản lý tài khoản, chỉnh sửa hồ sơ cá nhân/đổi mật khẩu và thống kê doanh thu thực tế (sẽ sử dụng nền tảng `PermissionConstants`, `PermissionUtil` và `FieldTypeService.findAllActive()` ở các prompt tiếp theo).
 
 ## 5. Thiết kế Cơ sở dữ liệu (`quan_ly_san_bong`) & Kết nối JDBC
 

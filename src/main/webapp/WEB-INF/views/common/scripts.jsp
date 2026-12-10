@@ -14,14 +14,14 @@
 </c:if>
 
 <!-- JavaScript dùng chung -->
-<script src="${pageContext.request.contextPath}/assets/js/main.js"></script>
+<script src="${pageContext.request.contextPath}/assets/js/main.js?v=20261210"></script>
 
 <!-- JavaScript riêng cho phân hệ Quản trị / Nhân viên -->
 <c:choose>
     <c:when test="${pageJs == 'admin'}">
-        <script src="${pageContext.request.contextPath}/assets/js/admin.js"></script>
+        <script src="${pageContext.request.contextPath}/assets/js/admin.js?v=20261210"></script>
     </c:when>
     <c:when test="${pageJs == 'staff'}">
-        <script src="${pageContext.request.contextPath}/assets/js/staff.js"></script>
+        <script src="${pageContext.request.contextPath}/assets/js/staff.js?v=20261210"></script>
     </c:when>
 </c:choose>

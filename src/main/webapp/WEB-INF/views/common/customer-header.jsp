@@ -48,6 +48,15 @@
                             Đặt sân
                         </a>
                     </li>
+                    <c:if test="${not empty sessionScope.authUser and sessionScope.authUser.roleCode == 'CUSTOMER'}">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="#"
+                               data-pending-feature="Lịch sử đặt sân của tôi">
+                                Lịch sử đặt sân
+                            </a>
+                        </li>
+                    </c:if>
                     <li class="nav-item">
                         <a class="nav-link ${activeMenu == 'contact' ? 'active' : ''}"
                            href="${pageContext.request.contextPath}/contact">
@@ -60,17 +69,17 @@
                 <div class="d-flex flex-wrap flex-lg-nowrap align-items-center gap-2 pb-2 pb-lg-0 text-nowrap">
                     <c:choose>
                         <c:when test="${not empty sessionScope.authUser}">
-                            <!-- Nếu ADMIN hoặc STAFF đang xem trang chủ công khai thì hiển thị nút quay về Dashboard -->
+                            <!-- Nếu ADMIN hoặc STAFF đang xem giao diện công khai thì hiển thị nút quay về Dashboard tương ứng -->
                             <c:if test="${sessionScope.authUser.roleCode == 'ADMIN'}">
                                 <a href="${pageContext.request.contextPath}/admin/dashboard"
                                    class="btn btn-brand-outline btn-sm px-3">
-                                    <i class="bi bi-speedometer2 me-1"></i>Quản trị
+                                    <i class="bi bi-speedometer2 me-1"></i>Về Dashboard Admin
                                 </a>
                             </c:if>
                             <c:if test="${sessionScope.authUser.roleCode == 'STAFF'}">
                                 <a href="${pageContext.request.contextPath}/staff/dashboard"
                                    class="btn btn-brand-outline btn-sm px-3">
-                                    <i class="bi bi-person-workspace me-1"></i>Bàn trực
+                                    <i class="bi bi-person-workspace me-1"></i>Về Dashboard Staff
                                 </a>
                             </c:if>
 
@@ -103,7 +112,7 @@
                                     <c:if test="${sessionScope.authUser.roleCode == 'ADMIN'}">
                                         <li>
                                             <a class="dropdown-item" href="${pageContext.request.contextPath}/admin/dashboard">
-                                                <i class="bi bi-speedometer2 me-2"></i>Bảng điều khiển Admin
+                                                <i class="bi bi-speedometer2 me-2"></i>Bảng điều khiển Quản trị
                                             </a>
                                         </li>
                                     </c:if>
@@ -115,18 +124,23 @@
                                         </li>
                                     </c:if>
 
-                                    <li>
-                                        <a class="dropdown-item" href="#" data-pending-feature="Quản lý thông tin cá nhân">
-                                            <i class="bi bi-person me-2"></i>Thông tin cá nhân
-                                        </a>
-                                    </li>
                                     <c:if test="${sessionScope.authUser.roleCode == 'CUSTOMER'}">
                                         <li>
-                                            <a class="dropdown-item" href="#" data-pending-feature="Xem lịch sử đặt sân">
+                                            <a class="dropdown-item" href="#" data-pending-feature="Lịch sử đặt sân của tôi">
                                                 <i class="bi bi-clock-history me-2"></i>Lịch sử đặt sân
                                             </a>
                                         </li>
                                     </c:if>
+                                    <li>
+                                        <a class="dropdown-item" href="#" data-pending-feature="Thông tin cá nhân">
+                                            <i class="bi bi-person me-2"></i>Thông tin cá nhân
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#" data-pending-feature="Đổi mật khẩu">
+                                            <i class="bi bi-key me-2"></i>Đổi mật khẩu
+                                        </a>
+                                    </li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <form action="${pageContext.request.contextPath}/logout" method="post" class="m-0">

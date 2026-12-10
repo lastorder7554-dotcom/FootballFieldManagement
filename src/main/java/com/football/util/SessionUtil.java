@@ -1,5 +1,7 @@
 package com.football.util;
 
+import com.football.config.SecurityConfig;
+import com.football.constant.RoleConstants;
 import com.football.model.AuthUser;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
@@ -84,11 +86,12 @@ public final class SessionUtil {
      * Trả về đường dẫn điều hướng mặc định (không kèm contextPath) tương ứng với vai trò người dùng.
      */
     public static String getTargetUrlByRole(String roleCode) {
-        if ("ADMIN".equalsIgnoreCase(roleCode)) {
-            return "/admin/dashboard";
+        String normalizedRole = RoleConstants.normalizeRole(roleCode);
+        if (RoleConstants.ADMIN.equals(normalizedRole)) {
+            return SecurityConfig.sanitizeInternalPath("/admin/dashboard", "/home");
         }
-        if ("STAFF".equalsIgnoreCase(roleCode)) {
-            return "/staff/dashboard";
+        if (RoleConstants.STAFF.equals(normalizedRole)) {
+            return SecurityConfig.sanitizeInternalPath("/staff/dashboard", "/home");
         }
         return "/home";
     }
