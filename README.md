@@ -100,13 +100,15 @@ src/main/webapp/
 
 | Đường dẫn (theo Context Path) | Phương thức | Quyền truy cập | Mô tả |
 | :--- | :--- | :--- | :--- |
-| `/`, `/home` | GET | Công khai | Trang chủ Football Arena |
-| `/fields`, `/contact` | GET | Công khai | Danh sách sân (giao diện mẫu), liên hệ |
+| `/`, `/home` | GET | Công khai | Trang chủ Football Arena (hiển thị tối đa 6 sân nổi bật từ CSDL) |
+| `/fields`, `/fields/detail` | GET | Công khai | Danh sách sân công khai (`9` sân/trang) & chi tiết sân đang hoạt động |
+| `/uploads/fields/*` | GET | Công khai | Phục vụ hình ảnh sân bóng từ thư mục ngoài WAR (`D:/FootballFieldManagement/uploads/fields`) |
+| `/contact` | GET | Công khai | Trang liên hệ hỗ trợ |
 | `/login` | GET, POST | Công khai | Đăng nhập (POST kèm CSRF token) |
 | `/register` | GET, POST | Công khai | Đăng ký khách hàng (luôn là `CUSTOMER`) |
 | `/logout` | POST | Đã đăng nhập | Đăng xuất (GET không có tác dụng, cần CSRF token) |
-| `/admin/*` (`/admin/dashboard`, `/admin/field-types`) | GET, POST | Chỉ `ADMIN` | Phân vùng Quản trị viên (Bảng điều khiển & Quản lý loại sân bóng) |
-| `/staff/*` (`/staff/dashboard`) | GET, POST | Chỉ `STAFF` | Phân vùng Nhân viên vận hành sân |
+| `/admin/*` (`/admin/dashboard`, `/admin/field-types`, `/admin/fields`) | GET, POST | Chỉ `ADMIN` | Phân vùng Quản trị viên (Bảng điều khiển, Quản lý loại sân & Quản lý sân bóng) |
+| `/staff/*` (`/staff/dashboard`, `/staff/fields`) | GET, POST | Chỉ `STAFF` | Phân vùng Nhân viên vận hành sân (Tổng quan & Tra cứu danh sách sân bóng) |
 | `/customer/*` | GET, POST | Chỉ `CUSTOMER` | Khu vực đơn đặt sân & lịch sử của khách hàng |
 | `/booking/*`, `/profile/*`, `/change-password` | GET, POST | Đã đăng nhập (theo quyền RBAC) | Đặt sân, hồ sơ cá nhân & đổi mật khẩu (chuẩn bị cho bước sau) |
 | `/database-test` | GET | Chỉ localhost, bật bằng cấu hình | Kiểm tra kết nối CSDL |
@@ -142,18 +144,19 @@ Cơ chế xem trước giao diện `/ui-preview` của Prompt 03 **đã được
 - **RBAC hai lớp (`web.xml` + `PermissionService`):** `EncodingFilter` → `AuthenticationFilter` → `AuthorizationFilter` (`SecurityConfig`), kết hợp `PermissionUtil` kiểm tra quyền nghiệp vụ và quyền sở hữu tài nguyên (`isResourceOwner`) tại Servlet/Service.
 - **Khác:** `PreparedStatement` cho mọi truy vấn, `c:out` khi hiển thị dữ liệu, `Cache-Control: no-store` cho trang bảo vệ, chống Open Redirect (`SecurityConfig.sanitizeInternalPath`), giới hạn đăng nhập sai (6 lần/5 phút theo IP + tên đăng nhập).
 
-Chi tiết luồng xác thực xem [docs/authentication.md](docs/authentication.md), ma trận phân quyền RBAC xem [docs/authorization.md](docs/authorization.md) và đặc tả Quản lý loại sân bóng xem [docs/field-type-management.md](docs/field-type-management.md).
+Chi tiết luồng xác thực xem [docs/authentication.md](docs/authentication.md), ma trận phân quyền RBAC xem [docs/authorization.md](docs/authorization.md), đặc tả Quản lý loại sân bóng xem [docs/field-type-management.md](docs/field-type-management.md) và đặc tả Quản lý sân bóng xem [docs/field-management.md](docs/field-management.md).
 
 ### 4.5. Kết quả kiểm thử (đã chạy thực tế)
 
 - **Prompt 04 (Xác thực):** **30/30** kịch bản `TC01–TC30` đạt trên Tomcat 9 và MariaDB.
 - **Prompt 05 (Phân quyền RBAC):** **20/20** kịch bản `TC01–TC20` đạt (gồm kiểm thử trình duyệt thực tế cho `TC01–TC18` và kiểm thử đơn vị Java 17 cho `TC19–TC20`).
-- **Prompt 06 (Quản lý loại sân bóng – `/admin/field-types`):** Đã hoàn thành CRUD đầy đủ, tìm kiếm theo từ khóa, lọc trạng thái, phân trang `10` bản ghi/trang, đổi trạng thái và bảo vệ xóa khi đang được sân bóng sử dụng; đạt kiểm thử tích hợp trình duyệt + Tomcat 9 + MariaDB (`TC01–TC25`, riêng `TC23` xác minh qua mã nguồn + unit check `CsrfUtil`). Dữ liệu kiểm thử tạm đã được dọn sạch, CSDL giữ nguyên dữ liệu mẫu ban đầu.
+- **Prompt 06 (Quản lý loại sân bóng – `/admin/field-types`):** Đã hoàn thành CRUD đầy đủ, tìm kiếm theo từ khóa, lọc trạng thái, phân trang `10` bản ghi/trang, đổi trạng thái và bảo vệ xóa khi đang được sân bóng sử dụng; đạt kiểm thử tích hợp trình duyệt + Tomcat 9 + MariaDB (`TC01–TC25`).
+- **Prompt 07 (Quản lý sân bóng – `/admin/fields`, `/staff/fields`, `/fields`):** **35/35** kịch bản `TC01–TC35` đạt trên JDK 17 + Tomcat 9.0.125 + MariaDB 10.11.16 + Trình duyệt thực tế (bao gồm CRUD sân bóng, tải ảnh `JPG/JPEG/PNG/WEBP <= 5 MB` lưu ngoài WAR tại `D:/FootballFieldManagement/uploads/fields`, chống xóa sân đã có dữ liệu đặt sân, ẩn sân `MAINTENANCE`/`INACTIVE` khỏi khách hàng với `HTTP 404`, kiểm tra RBAC & CSRF). Dữ liệu kiểm thử tạm đã được dọn sạch hoàn toàn.
 
 ### 4.6. Chức năng chưa triển khai
 
 - Quên mật khẩu, OTP, đăng nhập mạng xã hội, xác thực hai yếu tố.
-- Triển khai CRUD quản lý sân bóng, khung giờ, bảng giá, đặt sân, thanh toán, quản lý tài khoản, chỉnh sửa hồ sơ cá nhân/đổi mật khẩu và thống kê doanh thu thực tế (sẽ sử dụng nền tảng `PermissionConstants`, `PermissionUtil` và `FieldTypeService.findAllActive()` ở các prompt tiếp theo).
+- Triển khai CRUD quản lý khung giờ, bảng giá theo ca/ngày, kiểm tra lịch trống & đặt sân trực tuyến, thanh toán, quản lý tài khoản, chỉnh sửa hồ sơ cá nhân/đổi mật khẩu và thống kê doanh thu thực tế ở các prompt tiếp theo.
 
 ## 5. Thiết kế Cơ sở dữ liệu (`quan_ly_san_bong`) & Kết nối JDBC
 

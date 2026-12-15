@@ -188,149 +188,89 @@
             </div>
         </section>
 
-        <!-- 9.4. Khu vực sân bóng nổi bật (Dữ liệu minh họa có ghi chú rõ ràng) -->
+        <!-- 9.4. Khu vực sân bóng nổi bật (Tối đa 6 sân ACTIVE thuộc loại sân ACTIVE từ CSDL) -->
         <section class="py-5 bg-white border-top border-bottom">
             <div class="container">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-3 gap-3">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
                     <div>
                         <span class="section-eyebrow">Gợi ý sân bóng</span>
                         <h2 class="section-heading mb-1">Sân bóng nổi bật</h2>
-                        <p class="text-muted-custom mb-0">Thông tin giá thuê cơ bản và trạng thái vận hành của mặt sân</p>
+                        <p class="text-muted-custom mb-0">Các mặt sân đang hoạt động tại hệ thống <c:out value="${brandName}" /></p>
                     </div>
                     <a href="${pageContext.request.contextPath}/fields" class="btn btn-brand-outline">
                         Xem tất cả sân <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
 
-                <div class="demo-notice-bar mb-4 d-flex align-items-center gap-2">
-                    <i class="bi bi-info-circle-fill flex-shrink-0"></i>
-                    <span>
-                        <strong>Ghi chú dữ liệu minh họa:</strong> Danh sách sân dưới đây là dữ liệu mẫu phục vụ trình diễn bố cục giao diện.
-                        Tình trạng khung giờ trống thực tế sẽ được kiểm tra theo ngày và ca đặt sân ở các bước tiếp theo.
-                    </span>
-                </div>
-
-                <div class="row g-4">
-                    <!-- Card sân mẫu 1 -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <div class="fa-card fa-card-hover h-100 d-flex flex-column">
-                            <img src="${pageContext.request.contextPath}/assets/images/field-placeholder.svg"
-                                 alt="Sân 5A - Khu A (Minh họa)"
-                                 class="field-card-thumb">
-                            <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="field-type-badge">Sân 5 người</span>
-                                    <span class="status-badge status-field-active">
-                                        <i class="bi bi-check-circle-fill"></i>Đang hoạt động
-                                    </span>
-                                </div>
-                                <h3 class="h6 fw-bold mb-1">Sân 5A - Khu A</h3>
-                                <p class="small text-muted-custom mb-3">
-                                    <i class="bi bi-geo-alt me-1"></i>Khu A - Gần cổng chính (Minh họa)
-                                </p>
-                                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <span class="d-block text-muted-custom" style="font-size: 0.75rem;">Giá cơ bản từ</span>
-                                        <span class="field-price-text">180.000đ/giờ</span>
-                                    </div>
-                                    <a href="#" data-pending-feature="Xem chi tiết sân bóng" class="btn btn-brand btn-sm">
-                                        Xem chi tiết
-                                    </a>
-                                </div>
+                <c:choose>
+                    <c:when test="${empty featuredFields}">
+                        <div class="empty-state-box">
+                            <div class="empty-state-icon">
+                                <i class="bi bi-dribbble"></i>
                             </div>
+                            <p class="fw-semibold text-dark mb-1">Danh sách sân bóng nổi bật đang được cập nhật.</p>
+                            <p class="text-muted-custom small mb-3">
+                                Bạn có thể truy cập trang danh sách sân để tra cứu toàn bộ các mặt sân hiện có.
+                            </p>
+                            <a href="${pageContext.request.contextPath}/fields" class="btn btn-brand-outline btn-sm px-3">
+                                Xem danh sách sân
+                            </a>
                         </div>
-                    </div>
-
-                    <!-- Card sân mẫu 2 -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <div class="fa-card fa-card-hover h-100 d-flex flex-column">
-                            <img src="${pageContext.request.contextPath}/assets/images/field-placeholder.svg"
-                                 alt="Sân 7A - Khu Trung Tâm (Minh họa)"
-                                 class="field-card-thumb">
-                            <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="field-type-badge">Sân 7 người</span>
-                                    <span class="status-badge status-field-active">
-                                        <i class="bi bi-check-circle-fill"></i>Đang hoạt động
-                                    </span>
-                                </div>
-                                <h3 class="h6 fw-bold mb-1">Sân 7A - Khu Trung Tâm</h3>
-                                <p class="small text-muted-custom mb-3">
-                                    <i class="bi bi-geo-alt me-1"></i>Khu Trung Tâm - Sân số 1 (Minh họa)
-                                </p>
-                                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <span class="d-block text-muted-custom" style="font-size: 0.75rem;">Giá cơ bản từ</span>
-                                        <span class="field-price-text">350.000đ/giờ</span>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="row g-4">
+                            <c:forEach var="item" items="${featuredFields}">
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="fa-card fa-card-hover h-100 d-flex flex-column overflow-hidden">
+                                        <a href="${pageContext.request.contextPath}/fields/detail?id=${item.id}"
+                                           class="text-decoration-none">
+                                            <img src="${pageContext.request.contextPath}${item.displayImagePath}"
+                                                 alt="<c:out value='${item.name}' />"
+                                                 onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/assets/images/fields/default-field.jpg';"
+                                                 class="field-card-thumb">
+                                        </a>
+                                        <div class="p-4 d-flex flex-column flex-grow-1">
+                                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                                <span class="field-type-badge">
+                                                    <c:out value="${item.fieldTypeName}" />
+                                                </span>
+                                                <span class="small text-muted-custom fw-semibold">
+                                                    <i class="bi bi-people-fill text-success me-1"></i>
+                                                    <c:out value="${item.playerCount}" /> người/đội
+                                                </span>
+                                            </div>
+                                            <h3 class="h5 fw-bold mb-2">
+                                                <a href="${pageContext.request.contextPath}/fields/detail?id=${item.id}"
+                                                   class="text-decoration-none text-dark">
+                                                    <c:out value="${item.name}" />
+                                                </a>
+                                            </h3>
+                                            <p class="small text-secondary flex-grow-1 mb-3">
+                                                <c:choose>
+                                                    <c:when test="${not empty item.description}">
+                                                        <c:out value="${item.description}" />
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        Mặt cỏ nhân tạo tiêu chuẩn, phục vụ tập luyện và thi đấu phong trào.
+                                                    </c:otherwise>
+                                                </c:choose>
+                                            </p>
+                                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                                <span class="status-badge status-field-active">
+                                                    <i class="bi bi-check-circle-fill"></i>Đang hoạt động
+                                                </span>
+                                                <a href="${pageContext.request.contextPath}/fields/detail?id=${item.id}"
+                                                   class="btn btn-brand btn-sm px-3">
+                                                    Xem chi tiết
+                                                </a>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <a href="#" data-pending-feature="Xem chi tiết sân bóng" class="btn btn-brand btn-sm">
-                                        Xem chi tiết
-                                    </a>
                                 </div>
-                            </div>
+                            </c:forEach>
                         </div>
-                    </div>
-
-                    <!-- Card sân mẫu 3 -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <div class="fa-card fa-card-hover h-100 d-flex flex-column">
-                            <img src="${pageContext.request.contextPath}/assets/images/field-placeholder.svg"
-                                 alt="Sân 11 Tiêu Chuẩn (Minh họa)"
-                                 class="field-card-thumb">
-                            <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="field-type-badge">Sân 11 người</span>
-                                    <span class="status-badge status-field-active">
-                                        <i class="bi bi-check-circle-fill"></i>Đang hoạt động
-                                    </span>
-                                </div>
-                                <h3 class="h6 fw-bold mb-1">Sân 11 Tiêu Chuẩn</h3>
-                                <p class="small text-muted-custom mb-3">
-                                    <i class="bi bi-geo-alt me-1"></i>Khu Sân Lớn Trung Tâm (Minh họa)
-                                </p>
-                                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <span class="d-block text-muted-custom" style="font-size: 0.75rem;">Giá cơ bản từ</span>
-                                        <span class="field-price-text">700.000đ/giờ</span>
-                                    </div>
-                                    <a href="#" data-pending-feature="Xem chi tiết sân bóng" class="btn btn-brand btn-sm">
-                                        Xem chi tiết
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card sân mẫu 4 (Trạng thái Bảo trì) -->
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <div class="fa-card fa-card-hover h-100 d-flex flex-column">
-                            <img src="${pageContext.request.contextPath}/assets/images/field-placeholder.svg"
-                                 alt="Sân 5D - Khu B (Minh họa)"
-                                 class="field-card-thumb">
-                            <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="field-type-badge">Sân 5 người</span>
-                                    <span class="status-badge status-field-maintenance">
-                                        <i class="bi bi-tools"></i>Bảo trì
-                                    </span>
-                                </div>
-                                <h3 class="h6 fw-bold mb-1">Sân 5D - Khu B</h3>
-                                <p class="small text-muted-custom mb-3">
-                                    <i class="bi bi-geo-alt me-1"></i>Khu B - Dãy phía Đông (Minh họa)
-                                </p>
-                                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <span class="d-block text-muted-custom" style="font-size: 0.75rem;">Giá cơ bản từ</span>
-                                        <span class="field-price-text">160.000đ/giờ</span>
-                                    </div>
-                                    <a href="#" data-pending-feature="Xem chi tiết sân bóng" class="btn btn-brand-outline btn-sm">
-                                        Xem chi tiết
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </c:otherwise>
+                </c:choose>
             </div>
         </section>
 

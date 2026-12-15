@@ -163,6 +163,77 @@ FROM field_types ft
 WHERE ft.name = 'Sân bóng 11 người'
   AND NOT EXISTS (SELECT 1 FROM football_fields WHERE field_code = 'SAN11-01');
 
+-- Bổ sung 7 sân bóng mẫu phục vụ Quản lý sân bóng (Prompt 07) nếu chưa tồn tại
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S001', 'Sân A1',
+       'Sân bóng 5 người cỏ nhân tạo tiêu chuẩn, hệ thống thoát nước tốt và đèn LED chiếu sáng buổi tối.',
+       NULL, 180000.00, 'ACTIVE'
+FROM field_types ft
+WHERE ft.player_count = 5
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S001' OR LOWER(name) = LOWER('Sân A1'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S002', 'Sân A2',
+       'Sân bóng 5 người mặt cỏ êm chân, lưới chắn bóng cao an toàn, khu vực nghỉ có mái che.',
+       NULL, 180000.00, 'ACTIVE'
+FROM field_types ft
+WHERE ft.player_count = 5
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S002' OR LOWER(name) = LOWER('Sân A2'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S003', 'Sân A3',
+       'Sân bóng 5 người đang bảo dưỡng định kỳ mặt cỏ nhân tạo và kiểm tra hệ thống chiếu sáng.',
+       NULL, 180000.00, 'MAINTENANCE'
+FROM field_types ft
+WHERE ft.player_count = 5
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S003' OR LOWER(name) = LOWER('Sân A3'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S004', 'Sân B1',
+       'Sân bóng 7 người kích thước tiêu chuẩn phong trào, phù hợp thi đấu giao hữu câu lạc bộ.',
+       NULL, 350000.00, 'ACTIVE'
+FROM field_types ft
+WHERE ft.player_count = 7
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S004' OR LOWER(name) = LOWER('Sân B1'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S005', 'Sân B2',
+       'Sân bóng 7 người rộng thoáng, hệ thống đèn pha công suất cao phục vụ khung giờ tối.',
+       NULL, 350000.00, 'ACTIVE'
+FROM field_types ft
+WHERE ft.player_count = 7
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S005' OR LOWER(name) = LOWER('Sân B2'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S006', 'Sân C1',
+       'Sân bóng 11 người tiêu chuẩn thi đấu giải sinh viên và giao hữu doanh nghiệp, có khu kỹ thuật.',
+       NULL, 700000.00, 'ACTIVE'
+FROM field_types ft
+WHERE ft.player_count = 11
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S006' OR LOWER(name) = LOWER('Sân C1'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
+INSERT INTO football_fields (field_type_id, field_code, name, description, image_url, base_price, status)
+SELECT ft.id, 'S007', 'Sân C2',
+       'Sân bóng 11 người dự phòng hiện đang tạm ngừng khai thác đặt lịch công khai.',
+       NULL, 700000.00, 'INACTIVE'
+FROM field_types ft
+WHERE ft.player_count = 11
+  AND NOT EXISTS (SELECT 1 FROM football_fields WHERE UPPER(field_code) = 'S007' OR LOWER(name) = LOWER('Sân C2'))
+ORDER BY ft.id ASC
+LIMIT 1;
+
 -- ----------------------------------------------------------------------------
 -- 5. Dữ liệu mẫu bảng time_slots (16 khung giờ 60 phút từ 06:00 đến 22:00)
 -- ----------------------------------------------------------------------------

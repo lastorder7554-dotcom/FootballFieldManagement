@@ -2,19 +2,26 @@ package com.football.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
- * Thực thể ánh xạ bảng football_fields (Sân bóng).
+ * Thực thể ánh xạ bảng football_fields (Sân bóng) kèm các thuộc tính liên kết từ bảng field_types.
  */
 public class FootballField {
 
+    private static final DateTimeFormatter DISPLAY_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
     private Integer id;
     private Integer fieldTypeId;
+    private String fieldTypeName;
+    private String fieldTypeStatus;
+    private Integer playerCount;
     private String fieldCode;
     private String name;
     private String location;
     private String description;
     private String imageUrl;
+    private String displayImagePath;
     private BigDecimal basePrice;
     private String status;
     private LocalDateTime createdAt;
@@ -56,12 +63,47 @@ public class FootballField {
         this.fieldTypeId = fieldTypeId;
     }
 
+    public String getFieldTypeName() {
+        return fieldTypeName;
+    }
+
+    public void setFieldTypeName(String fieldTypeName) {
+        this.fieldTypeName = fieldTypeName;
+    }
+
+    public String getFieldTypeStatus() {
+        return fieldTypeStatus;
+    }
+
+    public void setFieldTypeStatus(String fieldTypeStatus) {
+        this.fieldTypeStatus = fieldTypeStatus;
+    }
+
+    public Integer getPlayerCount() {
+        return playerCount;
+    }
+
+    public void setPlayerCount(Integer playerCount) {
+        this.playerCount = playerCount;
+    }
+
     public String getFieldCode() {
         return fieldCode;
     }
 
     public void setFieldCode(String fieldCode) {
         this.fieldCode = fieldCode;
+    }
+
+    /**
+     * Alias chuẩn hóa cho thuộc tính code trong JSP Expression Language.
+     */
+    public String getCode() {
+        return fieldCode;
+    }
+
+    public void setCode(String code) {
+        this.fieldCode = code;
     }
 
     public String getName() {
@@ -96,6 +138,25 @@ public class FootballField {
         this.imageUrl = imageUrl;
     }
 
+    /**
+     * Alias chuẩn hóa cho thuộc tính image trong JSP Expression Language.
+     */
+    public String getImage() {
+        return imageUrl;
+    }
+
+    public void setImage(String image) {
+        this.imageUrl = image;
+    }
+
+    public String getDisplayImagePath() {
+        return displayImagePath;
+    }
+
+    public void setDisplayImagePath(String displayImagePath) {
+        this.displayImagePath = displayImagePath;
+    }
+
     public BigDecimal getBasePrice() {
         return basePrice;
     }
@@ -128,15 +189,22 @@ public class FootballField {
         this.updatedAt = updatedAt;
     }
 
+    public String getCreatedAtFormatted() {
+        return createdAt != null ? createdAt.format(DISPLAY_FMT) : "";
+    }
+
+    public String getUpdatedAtFormatted() {
+        return updatedAt != null ? updatedAt.format(DISPLAY_FMT) : "";
+    }
+
     @Override
     public String toString() {
         return "FootballField{" +
                 "id=" + id +
                 ", fieldTypeId=" + fieldTypeId +
+                ", fieldTypeName='" + fieldTypeName + '\'' +
                 ", fieldCode='" + fieldCode + '\'' +
                 ", name='" + name + '\'' +
-                ", location='" + location + '\'' +
-                ", basePrice=" + basePrice +
                 ", status='" + status + '\'' +
                 '}';
     }

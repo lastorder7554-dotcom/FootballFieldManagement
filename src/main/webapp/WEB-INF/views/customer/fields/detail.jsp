@@ -1,0 +1,124 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="pageTitle" value="${field.name}" scope="request" />
+<c:set var="pageCss" value="customer" scope="request" />
+<c:set var="activeMenu" value="fields" scope="request" />
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <jsp:include page="/WEB-INF/views/common/head.jsp" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <jsp:include page="/WEB-INF/views/common/customer-header.jsp" />
+
+    <section class="page-banner-header">
+        <div class="container">
+            <jsp:include page="/WEB-INF/views/common/breadcrumb.jsp">
+                <jsp:param name="breadcrumbParentLabel" value="Danh sách sân bóng" />
+                <jsp:param name="breadcrumbParentUrl" value="/fields" />
+                <jsp:param name="breadcrumbCurrent" value="${field.name}" />
+            </jsp:include>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-2">
+                <div>
+                    <h1 class="h3 fw-bold mb-1"><c:out value="${field.name}" /></h1>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                        <span class="field-type-badge"><c:out value="${field.fieldTypeName}" /></span>
+                        <span class="status-badge status-field-active">
+                            <i class="bi bi-check-circle-fill"></i>Đang hoạt động
+                        </span>
+                    </div>
+                </div>
+                <a href="${pageContext.request.contextPath}/fields"
+                   class="btn btn-outline-secondary align-self-start align-self-md-center">
+                    <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách sân
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <jsp:include page="/WEB-INF/views/common/alert.jsp" />
+
+            <div class="row g-4">
+                <!-- Cột hình ảnh lớn và mô tả sân bóng -->
+                <div class="col-12 col-lg-8">
+                    <div class="fa-card overflow-hidden mb-4">
+                        <img src="${pageContext.request.contextPath}${field.displayImagePath}"
+                             alt="Hình ảnh sân <c:out value='${field.name}' />"
+                             onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/assets/images/fields/default-field.jpg';"
+                             class="w-100"
+                             style="max-height: 430px; object-fit: cover;">
+                    </div>
+
+                    <div class="fa-card p-4">
+                        <h2 class="h5 fw-bold text-dark mb-3">Giới thiệu mặt sân</h2>
+                        <p class="text-secondary mb-0" style="line-height: 1.7;">
+                            <c:choose>
+                                <c:when test="${not empty field.description}">
+                                    <c:out value="${field.description}" />
+                                </c:when>
+                                <c:otherwise>
+                                    Sân bóng tiêu chuẩn tại <c:out value="${brandName}" />, được trang bị mặt cỏ nhân tạo êm chân,
+                                    hệ thống thoát nước và đèn pha chiếu sáng phục vụ các trận đấu tập luyện và giao hữu phong trào.
+                                </c:otherwise>
+                            </c:choose>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cột thông số sân & vị trí dành cho bảng giá / đặt sân tương lai -->
+                <div class="col-12 col-lg-4">
+                    <div class="fa-card p-4 mb-4">
+                        <h2 class="h5 fw-bold text-dark mb-3">Thông tin kỹ thuật</h2>
+
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted-custom small">Tên sân</span>
+                            <span class="fw-bold text-dark"><c:out value="${field.name}" /></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted-custom small">Loại sân</span>
+                            <span class="fw-semibold text-dark"><c:out value="${field.fieldTypeName}" /></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted-custom small">Số cầu thủ mỗi đội</span>
+                            <span class="fw-semibold text-dark">
+                                <i class="bi bi-people-fill text-success me-1"></i>
+                                <c:out value="${field.playerCount}" /> người / đội
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2">
+                            <span class="text-muted-custom small">Tình trạng khai thác</span>
+                            <span class="status-badge status-field-active">
+                                <i class="bi bi-check-circle-fill"></i>Đang hoạt động
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Khung chờ bảng giá & đặt sân ở bước tiếp theo -->
+                    <div class="fa-card p-4">
+                        <h3 class="h6 fw-bold text-dark mb-2">Bảng giá &amp; Đặt lịch trực tuyến</h3>
+                        <p class="small text-muted-custom mb-3">
+                            Bảng giá thuê theo từng khung giờ (ngày thường / cuối tuần) và chức năng kiểm tra khung giờ trống sẽ được kích hoạt ở giai đoạn tiếp theo.
+                        </p>
+
+                        <button type="button" class="btn btn-brand w-100 mb-2" disabled aria-disabled="true">
+                            <i class="bi bi-calendar-check me-1"></i>Đặt sân trực tuyến (Đang hoàn thiện)
+                        </button>
+                        <a href="${pageContext.request.contextPath}/fields" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-grid me-1"></i>Xem các sân bóng khác
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <jsp:include page="/WEB-INF/views/common/customer-footer.jsp" />
+    <jsp:include page="/WEB-INF/views/common/scripts.jsp" />
+</body>
+</html>

@@ -83,12 +83,13 @@ CREATE TABLE IF NOT EXISTS football_fields (
     location VARCHAR(255) DEFAULT NULL,
     description TEXT DEFAULT NULL,
     image_url VARCHAR(255) DEFAULT NULL,
-    base_price DECIMAL(12,2) NOT NULL,
+    base_price DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     status ENUM('ACTIVE', 'MAINTENANCE', 'INACTIVE') NOT NULL DEFAULT 'ACTIVE',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT pk_football_fields PRIMARY KEY (id),
     CONSTRAINT uk_football_fields_code UNIQUE (field_code),
+    CONSTRAINT uk_football_fields_name UNIQUE (name),
     CONSTRAINT fk_football_fields_type FOREIGN KEY (field_type_id)
         REFERENCES field_types (id)
         ON DELETE RESTRICT
@@ -96,6 +97,7 @@ CREATE TABLE IF NOT EXISTS football_fields (
     CONSTRAINT chk_football_fields_base_price CHECK (base_price >= 0),
     INDEX idx_football_fields_type (field_type_id),
     INDEX idx_football_fields_status (status),
+    INDEX idx_football_fields_type_status (field_type_id, status),
     INDEX idx_football_fields_name (name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

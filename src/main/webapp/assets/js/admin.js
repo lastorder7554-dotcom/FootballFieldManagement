@@ -164,7 +164,124 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 5. Hỗ trợ kiểm tra biểu mẫu phía Client cho các trang quản trị (Server luôn kiểm tra lại)
+    // 5. Gắn dữ liệu vào Modal xác nhận xóa sân bóng (Prompt 07)
+    function populateDeleteFieldModal(triggerBtn) {
+        if (!triggerBtn) {
+            return;
+        }
+        const idInput = document.getElementById("deleteFieldIdInput");
+        const nameDisplay = document.getElementById("deleteFieldNameDisplay");
+        const code = triggerBtn.getAttribute("data-field-code") || "";
+        const name = triggerBtn.getAttribute("data-field-name") || "";
+        if (idInput) {
+            idInput.value = triggerBtn.getAttribute("data-field-id") || "";
+        }
+        if (nameDisplay) {
+            nameDisplay.textContent = code ? (name + " (" + code + ")") : name;
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#deleteFieldModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateDeleteFieldModal(btn);
+        });
+    });
+
+    const deleteFieldModal = document.getElementById("deleteFieldModal");
+    if (deleteFieldModal) {
+        deleteFieldModal.addEventListener("show.bs.modal", function (event) {
+            populateDeleteFieldModal(event.relatedTarget);
+        });
+    }
+
+    // 6. Gắn dữ liệu vào Modal thay đổi trạng thái sân bóng (Prompt 07)
+    function populateUpdateFieldStatusModal(triggerBtn) {
+        if (!triggerBtn) {
+            return;
+        }
+        const idInput = document.getElementById("statusFieldIdInput");
+        const nameDisplay = document.getElementById("statusFieldNameDisplay");
+        const statusSelect = document.getElementById("statusFieldSelect");
+        const code = triggerBtn.getAttribute("data-field-code") || "";
+        const name = triggerBtn.getAttribute("data-field-name") || "";
+        const currentStatus = triggerBtn.getAttribute("data-field-status") || "ACTIVE";
+
+        if (idInput) {
+            idInput.value = triggerBtn.getAttribute("data-field-id") || "";
+        }
+        if (nameDisplay) {
+            nameDisplay.textContent = code ? (name + " (" + code + ")") : name;
+        }
+        if (statusSelect) {
+            statusSelect.value = currentStatus;
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#updateFieldStatusModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateUpdateFieldStatusModal(btn);
+        });
+    });
+
+    const updateFieldStatusModal = document.getElementById("updateFieldStatusModal");
+    if (updateFieldStatusModal) {
+        updateFieldStatusModal.addEventListener("show.bs.modal", function (event) {
+            populateUpdateFieldStatusModal(event.relatedTarget);
+        });
+    }
+
+    // 7. Xem trước hình ảnh sân bóng và kiểm tra nhanh định dạng / dung lượng 5 MB phía Client
+    const fieldImageInput = document.getElementById("fieldImageInput");
+    const fieldImagePreview = document.getElementById("fieldImagePreview");
+    const fieldImageFeedback = document.getElementById("fieldImageClientFeedback");
+    if (fieldImageInput && fieldImagePreview) {
+        const defaultSrc = fieldImagePreview.getAttribute("data-default-src") || fieldImagePreview.src;
+        const maxBytes = 5 * 1024 * 1024;
+        const allowedExtPattern = /\.(jpg|jpeg|png|webp)$/i;
+        let currentObjectUrl = null;
+
+        fieldImageInput.addEventListener("change", function () {
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = null;
+            }
+            fieldImageInput.setCustomValidity("");
+            fieldImageInput.classList.remove("is-invalid");
+
+            const file = fieldImageInput.files && fieldImageInput.files[0];
+            if (!file) {
+                fieldImagePreview.src = defaultSrc;
+                return;
+            }
+
+            if (!allowedExtPattern.test(file.name)) {
+                const msg = "Chỉ chấp nhận tệp hình ảnh định dạng JPG, JPEG, PNG hoặc WEBP.";
+                fieldImageInput.setCustomValidity(msg);
+                fieldImageInput.classList.add("is-invalid");
+                if (fieldImageFeedback) {
+                    fieldImageFeedback.textContent = msg;
+                }
+                fieldImagePreview.src = defaultSrc;
+                return;
+            }
+
+            if (file.size > maxBytes) {
+                const msg = "Dung lượng hình ảnh không được vượt quá 5 MB.";
+                fieldImageInput.setCustomValidity(msg);
+                fieldImageInput.classList.add("is-invalid");
+                if (fieldImageFeedback) {
+                    fieldImageFeedback.textContent = msg;
+                }
+                fieldImagePreview.src = defaultSrc;
+                return;
+            }
+
+            currentObjectUrl = URL.createObjectURL(file);
+            fieldImagePreview.src = currentObjectUrl;
+        });
+    }
+
+    // 8. Hỗ trợ kiểm tra biểu mẫu phía Client cho các trang quản trị (Server luôn kiểm tra lại)
     document.querySelectorAll('form[data-admin-validate="true"]').forEach(function (form) {
         form.querySelectorAll(".form-control.is-invalid, .form-select.is-invalid").forEach(function (fieldEl) {
             fieldEl.addEventListener("input", function () {

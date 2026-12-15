@@ -106,12 +106,11 @@
                     <h2 class="h6 fw-bold mb-3">Thao tác nhanh</h2>
                     <div class="row g-3">
                         <div class="col-12 col-sm-6 col-lg-3">
-                            <button type="button"
-                                    class="quick-action-tile"
-                                    data-pending-feature="Thêm sân bóng mới">
+                            <a href="${pageContext.request.contextPath}/admin/fields?action=create"
+                               class="quick-action-tile text-decoration-none">
                                 <i class="bi bi-plus-circle-fill"></i>
                                 <span>Thêm sân bóng</span>
-                            </button>
+                            </a>
                         </div>
                         <div class="col-12 col-sm-6 col-lg-3">
                             <button type="button"

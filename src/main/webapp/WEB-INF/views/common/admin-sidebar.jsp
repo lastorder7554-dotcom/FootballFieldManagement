@@ -39,10 +39,10 @@
             <i class="bi bi-diagram-3"></i>
             <span class="mgmt-nav-text">Quản lý loại sân</span>
         </a>
-        <a href="#" class="mgmt-nav-link" data-pending-feature="Quản lý sân bóng">
+        <a href="${pageContext.request.contextPath}/admin/fields"
+           class="mgmt-nav-link ${activeAdminMenu == 'fields' ? 'active' : ''}">
             <i class="bi bi-dribbble"></i>
             <span class="mgmt-nav-text">Quản lý sân bóng</span>
-            <span class="mgmt-soon-pill">Chưa triển khai</span>
         </a>
         <a href="#" class="mgmt-nav-link" data-pending-feature="Quản lý khung giờ">
             <i class="bi bi-clock"></i>

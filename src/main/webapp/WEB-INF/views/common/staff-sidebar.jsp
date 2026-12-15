@@ -32,10 +32,10 @@
             <i class="bi bi-grid-1x2"></i>
             <span class="mgmt-nav-text">Tổng quan</span>
         </a>
-        <a href="#" class="mgmt-nav-link" data-pending-feature="Xem danh sách sân bóng">
+        <a href="${pageContext.request.contextPath}/staff/fields"
+           class="mgmt-nav-link ${activeStaffMenu == 'fields' ? 'active' : ''}">
             <i class="bi bi-dribbble"></i>
             <span class="mgmt-nav-text">Danh sách sân bóng</span>
-            <span class="mgmt-soon-pill">Chưa triển khai</span>
         </a>
         <a href="#" class="mgmt-nav-link" data-pending-feature="Lịch đặt sân">
             <i class="bi bi-calendar-week"></i>

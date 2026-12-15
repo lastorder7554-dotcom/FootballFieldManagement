@@ -9,3 +9,6 @@ db.password=
 
 # Công cụ kiểm tra kết nối CSDL Local (Mặc định tắt = false khi triển khai thực tế)
 app.db.test.enabled=false
+
+# Thư mục lưu trữ hình ảnh sân bóng bên ngoài WAR / target (có thể ghi đè bằng biến môi trường APP_FIELD_UPLOAD_DIR)
+app.upload.fields.dir=D:/FootballFieldManagement/uploads/fields

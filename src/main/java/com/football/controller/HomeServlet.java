@@ -2,12 +2,17 @@ package com.football.controller;
 
 import com.football.config.DBConnection;
 import com.football.model.AuthUser;
+import com.football.model.FieldType;
+import com.football.model.FootballField;
 import com.football.service.AuthService;
+import com.football.service.FieldService;
 import com.football.util.CsrfUtil;
 import com.football.util.FlashMessageUtil;
 import com.football.util.SessionUtil;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Collections;
+import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -21,8 +26,10 @@ import javax.servlet.http.HttpServletResponse;
 public class HomeServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
+    private static final int FEATURED_FIELD_LIMIT = 6;
 
     private final AuthService authService = new AuthService();
+    private final FieldService fieldService = new FieldService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -32,6 +39,18 @@ public class HomeServlet extends HttpServlet {
         refreshSessionIfLoggedIn(request);
         FlashMessageUtil.consumeAllToRequest(request);
         request.setAttribute("dbTestEnabled", DBConnection.isDatabaseTestEnabled());
+
+        List<FootballField> featuredFields = Collections.emptyList();
+        List<FieldType> activeFieldTypes = Collections.emptyList();
+        try {
+            featuredFields = fieldService.getFeaturedPublicFields(FEATURED_FIELD_LIMIT);
+            activeFieldTypes = fieldService.findAllActiveFieldTypes();
+        } catch (SQLException ignored) {
+            // Nếu CSDL tạm thời chưa khởi động, trang chủ vẫn hiển thị bố cục chung kèm trạng thái danh sách rỗng
+        }
+
+        request.setAttribute("featuredFields", featuredFields);
+        request.setAttribute("activeFieldTypes", activeFieldTypes);
 
         request.getRequestDispatcher("/WEB-INF/views/home.jsp").forward(request, response);
     }
