@@ -393,6 +393,56 @@ WHERE f.status = 'ACTIVE'
   );
 
 -- ----------------------------------------------------------------------------
+-- 6b. Dữ liệu mẫu bảng pricing_rules theo Loại sân, Khung giờ & Loại ngày (Prompt 08)
+--     Giờ cao điểm mẫu: 17:00 - 21:00
+-- ----------------------------------------------------------------------------
+INSERT INTO pricing_rules (field_type_id, time_slot_id, day_type, price, status)
+SELECT ft.id,
+       ts.id,
+       'WEEKDAY',
+       CASE
+           WHEN ft.player_count = 5 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 250000.00
+           WHEN ft.player_count = 5 THEN 150000.00
+           WHEN ft.player_count = 7 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 450000.00
+           WHEN ft.player_count = 7 THEN 300000.00
+           WHEN ft.player_count = 11 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 700000.00
+           ELSE 500000.00
+       END,
+       'ACTIVE'
+FROM field_types ft
+CROSS JOIN time_slots ts
+WHERE ft.player_count IN (5, 7, 11)
+  AND NOT EXISTS (
+      SELECT 1 FROM pricing_rules pr
+      WHERE pr.field_type_id = ft.id
+        AND pr.time_slot_id = ts.id
+        AND pr.day_type = 'WEEKDAY'
+  );
+
+INSERT INTO pricing_rules (field_type_id, time_slot_id, day_type, price, status)
+SELECT ft.id,
+       ts.id,
+       'WEEKEND',
+       CASE
+           WHEN ft.player_count = 5 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 300000.00
+           WHEN ft.player_count = 5 THEN 200000.00
+           WHEN ft.player_count = 7 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 500000.00
+           WHEN ft.player_count = 7 THEN 350000.00
+           WHEN ft.player_count = 11 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 800000.00
+           ELSE 600000.00
+       END,
+       'ACTIVE'
+FROM field_types ft
+CROSS JOIN time_slots ts
+WHERE ft.player_count IN (5, 7, 11)
+  AND NOT EXISTS (
+      SELECT 1 FROM pricing_rules pr
+      WHERE pr.field_type_id = ft.id
+        AND pr.time_slot_id = ts.id
+        AND pr.day_type = 'WEEKEND'
+  );
+
+-- ----------------------------------------------------------------------------
 -- 7. Dữ liệu mẫu bảng bookings (6 đơn đặt sân với đủ 4 trạng thái)
 --    Tổng tiền khớp chính xác 100% với tổng unit_price trong booking_details.
 -- ----------------------------------------------------------------------------

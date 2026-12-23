@@ -6,6 +6,7 @@ import com.football.model.FieldType;
 import com.football.model.FootballField;
 import com.football.service.AuthService;
 import com.football.service.FieldService;
+import com.football.service.PricingService;
 import com.football.util.CsrfUtil;
 import com.football.util.FlashMessageUtil;
 import com.football.util.SessionUtil;
@@ -30,6 +31,7 @@ public class HomeServlet extends HttpServlet {
 
     private final AuthService authService = new AuthService();
     private final FieldService fieldService = new FieldService();
+    private final PricingService pricingService = new PricingService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -44,6 +46,7 @@ public class HomeServlet extends HttpServlet {
         List<FieldType> activeFieldTypes = Collections.emptyList();
         try {
             featuredFields = fieldService.getFeaturedPublicFields(FEATURED_FIELD_LIMIT);
+            pricingService.enrichMinPricesForFields(featuredFields);
             activeFieldTypes = fieldService.findAllActiveFieldTypes();
         } catch (SQLException ignored) {
             // Nếu CSDL tạm thời chưa khởi động, trang chủ vẫn hiển thị bố cục chung kèm trạng thái danh sách rỗng

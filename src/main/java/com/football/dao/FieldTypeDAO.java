@@ -47,7 +47,10 @@ public class FieldTypeDAO {
             "SELECT 1 FROM field_types WHERE LOWER(name) = LOWER(?) AND id <> ? LIMIT 1";
 
     private static final String SQL_IS_USED_BY_FIELD =
-            "SELECT 1 FROM football_fields WHERE field_type_id = ? LIMIT 1";
+            "SELECT 1 FROM field_types ft WHERE ft.id = ? AND ("
+                    + "  EXISTS (SELECT 1 FROM football_fields f WHERE f.field_type_id = ft.id) "
+                    + "  OR EXISTS (SELECT 1 FROM pricing_rules pr WHERE pr.field_type_id = ft.id)"
+                    + ") LIMIT 1";
 
     public List<FieldType> findAll() throws SQLException {
         List<FieldType> list = new ArrayList<>();

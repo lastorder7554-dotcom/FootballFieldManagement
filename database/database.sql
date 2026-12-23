@@ -151,6 +151,34 @@ CREATE TABLE IF NOT EXISTS field_prices (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
+-- 6b. Bảng pricing_rules - Bảng giá thuê chuẩn theo loại sân, khung giờ & loại ngày (Prompt 08)
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS pricing_rules (
+    id INT NOT NULL AUTO_INCREMENT,
+    field_type_id INT NOT NULL,
+    time_slot_id INT NOT NULL,
+    day_type ENUM('WEEKDAY', 'WEEKEND') NOT NULL,
+    price DECIMAL(12,2) NOT NULL,
+    status ENUM('ACTIVE', 'INACTIVE') NOT NULL DEFAULT 'ACTIVE',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT pk_pricing_rules PRIMARY KEY (id),
+    CONSTRAINT uk_pricing_rules_combo UNIQUE (field_type_id, time_slot_id, day_type),
+    CONSTRAINT fk_pricing_rules_field_type FOREIGN KEY (field_type_id)
+        REFERENCES field_types (id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_pricing_rules_time_slot FOREIGN KEY (time_slot_id)
+        REFERENCES time_slots (id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT chk_pricing_rules_price CHECK (price > 0),
+    INDEX idx_pricing_rules_field_type (field_type_id),
+    INDEX idx_pricing_rules_time_slot (time_slot_id),
+    INDEX idx_pricing_rules_day_status (day_type, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
 -- 7. Bảng bookings - Đơn đặt sân
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS bookings (
@@ -677,6 +705,56 @@ WHERE f.status = 'ACTIVE'
   AND NOT EXISTS (
       SELECT 1 FROM field_prices fp
       WHERE fp.field_id = f.id AND fp.time_slot_id = ts.id AND fp.day_type = 'WEEKEND'
+  );
+
+-- ----------------------------------------------------------------------------
+-- 6b. Dữ liệu mẫu bảng pricing_rules theo Loại sân, Khung giờ & Loại ngày (Prompt 08)
+--     Giờ cao điểm mẫu: 17:00 - 21:00
+-- ----------------------------------------------------------------------------
+INSERT INTO pricing_rules (field_type_id, time_slot_id, day_type, price, status)
+SELECT ft.id,
+       ts.id,
+       'WEEKDAY',
+       CASE
+           WHEN ft.player_count = 5 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 250000.00
+           WHEN ft.player_count = 5 THEN 150000.00
+           WHEN ft.player_count = 7 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 450000.00
+           WHEN ft.player_count = 7 THEN 300000.00
+           WHEN ft.player_count = 11 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 700000.00
+           ELSE 500000.00
+       END,
+       'ACTIVE'
+FROM field_types ft
+CROSS JOIN time_slots ts
+WHERE ft.player_count IN (5, 7, 11)
+  AND NOT EXISTS (
+      SELECT 1 FROM pricing_rules pr
+      WHERE pr.field_type_id = ft.id
+        AND pr.time_slot_id = ts.id
+        AND pr.day_type = 'WEEKDAY'
+  );
+
+INSERT INTO pricing_rules (field_type_id, time_slot_id, day_type, price, status)
+SELECT ft.id,
+       ts.id,
+       'WEEKEND',
+       CASE
+           WHEN ft.player_count = 5 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 300000.00
+           WHEN ft.player_count = 5 THEN 200000.00
+           WHEN ft.player_count = 7 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 500000.00
+           WHEN ft.player_count = 7 THEN 350000.00
+           WHEN ft.player_count = 11 AND ts.start_time >= '17:00:00' AND ts.end_time <= '21:00:00' THEN 800000.00
+           ELSE 600000.00
+       END,
+       'ACTIVE'
+FROM field_types ft
+CROSS JOIN time_slots ts
+WHERE ft.player_count IN (5, 7, 11)
+  AND NOT EXISTS (
+      SELECT 1 FROM pricing_rules pr
+      WHERE pr.field_type_id = ft.id
+        AND pr.time_slot_id = ts.id
+        AND pr.day_type = 'WEEKEND'
   );
 
 -- ----------------------------------------------------------------------------

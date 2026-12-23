@@ -146,6 +146,34 @@ CREATE TABLE IF NOT EXISTS field_prices (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
+-- 6b. Bảng pricing_rules - Bảng giá thuê chuẩn theo loại sân, khung giờ & loại ngày (Prompt 08)
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS pricing_rules (
+    id INT NOT NULL AUTO_INCREMENT,
+    field_type_id INT NOT NULL,
+    time_slot_id INT NOT NULL,
+    day_type ENUM('WEEKDAY', 'WEEKEND') NOT NULL,
+    price DECIMAL(12,2) NOT NULL,
+    status ENUM('ACTIVE', 'INACTIVE') NOT NULL DEFAULT 'ACTIVE',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT pk_pricing_rules PRIMARY KEY (id),
+    CONSTRAINT uk_pricing_rules_combo UNIQUE (field_type_id, time_slot_id, day_type),
+    CONSTRAINT fk_pricing_rules_field_type FOREIGN KEY (field_type_id)
+        REFERENCES field_types (id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_pricing_rules_time_slot FOREIGN KEY (time_slot_id)
+        REFERENCES time_slots (id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT chk_pricing_rules_price CHECK (price > 0),
+    INDEX idx_pricing_rules_field_type (field_type_id),
+    INDEX idx_pricing_rules_time_slot (time_slot_id),
+    INDEX idx_pricing_rules_day_status (day_type, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
 -- 7. Bảng bookings - Đơn đặt sân
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS bookings (

@@ -42,7 +42,7 @@
             <jsp:include page="/WEB-INF/views/common/alert.jsp" />
 
             <div class="row g-4">
-                <!-- Cột hình ảnh lớn và mô tả sân bóng -->
+                <!-- Cột trái: Hình ảnh, mô tả và bảng giá theo ngày thường / cuối tuần -->
                 <div class="col-12 col-lg-8">
                     <div class="fa-card overflow-hidden mb-4">
                         <img src="${pageContext.request.contextPath}${field.displayImagePath}"
@@ -52,7 +52,7 @@
                              style="max-height: 430px; object-fit: cover;">
                     </div>
 
-                    <div class="fa-card p-4">
+                    <div class="fa-card p-4 mb-4">
                         <h2 class="h5 fw-bold text-dark mb-3">Giới thiệu mặt sân</h2>
                         <p class="text-secondary mb-0" style="line-height: 1.7;">
                             <c:choose>
@@ -66,9 +66,64 @@
                             </c:choose>
                         </p>
                     </div>
+
+                    <!-- Bảng giá thuê theo ngày thường và cuối tuần (Dữ liệu thực tế từ bảng pricing_rules) -->
+                    <div class="fa-card overflow-hidden">
+                        <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <h2 class="h5 fw-bold text-dark mb-1">Bảng giá thuê theo khung giờ</h2>
+                                <p class="small text-muted-custom mb-0">
+                                    Áp dụng cho <c:out value="${field.fieldTypeName}" /> theo Ngày thường (Thứ 2 – Thứ 6) và Cuối tuần (Thứ 7 &amp; Chủ Nhật)
+                                </p>
+                            </div>
+                        </div>
+
+                        <c:choose>
+                            <c:when test="${empty pricingSchedule or not pricingSchedule.hasPricing}">
+                                <div class="p-4 text-center text-muted-custom">
+                                    <i class="bi bi-tag fs-3 d-block mb-2 text-secondary"></i>
+                                    <span class="fw-semibold text-dark">Chưa cập nhật giá</span>
+                                </div>
+                            </c:when>
+                            <c:otherwise>
+                                <div class="table-responsive">
+                                    <table class="table fa-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Khung giờ</th>
+                                                <th>Thời gian</th>
+                                                <th class="text-end">Ngày thường (T2 - T6)</th>
+                                                <th class="text-end">Cuối tuần (T7 - CN)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <c:forEach var="row" items="${pricingSchedule.rows}">
+                                                <tr>
+                                                    <td class="fw-semibold text-dark">
+                                                        <c:out value="${row.timeSlot.name}" />
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge bg-light text-dark border px-2 py-1">
+                                                            <i class="bi bi-clock me-1 text-success"></i><c:out value="${row.timeSlot.timeRangeFormatted}" />
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-end fw-semibold text-dark">
+                                                        <c:out value="${row.weekdayPriceFormatted}" />
+                                                    </td>
+                                                    <td class="text-end fw-bold text-green-dark">
+                                                        <c:out value="${row.weekendPriceFormatted}" />
+                                                    </td>
+                                                </tr>
+                                            </c:forEach>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
                 </div>
 
-                <!-- Cột thông số sân & vị trí dành cho bảng giá / đặt sân tương lai -->
+                <!-- Cột phải: Thông số kỹ thuật, giá tham khảo & khung đặt sân -->
                 <div class="col-12 col-lg-4">
                     <div class="fa-card p-4 mb-4">
                         <h2 class="h5 fw-bold text-dark mb-3">Thông tin kỹ thuật</h2>
@@ -91,6 +146,18 @@
                             </span>
                         </div>
 
+                        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <span class="text-muted-custom small">Giá thuê tham khảo</span>
+                            <c:choose>
+                                <c:when test="${not empty pricingSchedule and pricingSchedule.hasPricing}">
+                                    <span class="field-price-text">Từ <c:out value="${pricingSchedule.minPriceFormatted}" />/giờ</span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span class="fw-semibold text-secondary">Chưa cập nhật giá</span>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+
                         <div class="d-flex justify-content-between align-items-center pt-2">
                             <span class="text-muted-custom small">Tình trạng khai thác</span>
                             <span class="status-badge status-field-active">
@@ -99,11 +166,10 @@
                         </div>
                     </div>
 
-                    <!-- Khung chờ bảng giá & đặt sân ở bước tiếp theo -->
                     <div class="fa-card p-4">
-                        <h3 class="h6 fw-bold text-dark mb-2">Bảng giá &amp; Đặt lịch trực tuyến</h3>
+                        <h3 class="h6 fw-bold text-dark mb-2">Đặt lịch sân trực tuyến</h3>
                         <p class="small text-muted-custom mb-3">
-                            Bảng giá thuê theo từng khung giờ (ngày thường / cuối tuần) và chức năng kiểm tra khung giờ trống sẽ được kích hoạt ở giai đoạn tiếp theo.
+                            Chức năng kiểm tra khung giờ trống theo ngày và tạo đơn đặt sân trực tuyến sẽ được triển khai ở bước tiếp theo.
                         </p>
 
                         <button type="button" class="btn btn-brand w-100 mb-2" disabled aria-disabled="true">

@@ -1,5 +1,6 @@
 package com.football.model;
 
+import com.football.util.CurrencyUtil;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -23,6 +24,7 @@ public class FootballField {
     private String imageUrl;
     private String displayImagePath;
     private BigDecimal basePrice;
+    private BigDecimal minPrice;
     private String status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -163,6 +165,18 @@ public class FootballField {
 
     public void setBasePrice(BigDecimal basePrice) {
         this.basePrice = basePrice;
+    }
+
+    public BigDecimal getMinPrice() {
+        return minPrice;
+    }
+
+    public void setMinPrice(BigDecimal minPrice) {
+        this.minPrice = minPrice;
+    }
+
+    public String getMinPriceFormatted() {
+        return CurrencyUtil.formatVnd(minPrice);
     }
 
     public String getStatus() {

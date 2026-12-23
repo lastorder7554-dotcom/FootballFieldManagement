@@ -7,6 +7,8 @@ import com.football.model.FootballField;
 import com.football.service.AuthService;
 import com.football.service.FieldService;
 import com.football.service.FieldService.FieldPageResult;
+import com.football.service.PricingService;
+import com.football.service.PricingService.FieldPricingSchedule;
 import com.football.util.CsrfUtil;
 import com.football.util.FlashMessageUtil;
 import com.football.util.SessionUtil;
@@ -32,6 +34,7 @@ public class PublicFieldServlet extends HttpServlet {
     private static final String VIEW_DETAIL = "/WEB-INF/views/customer/fields/detail.jsp";
 
     private final FieldService fieldService = new FieldService();
+    private final PricingService pricingService = new PricingService();
     private final AuthService authService = new AuthService();
 
     @Override
@@ -59,6 +62,7 @@ public class PublicFieldServlet extends HttpServlet {
 
         try {
             FieldPageResult pageData = fieldService.getPublicPagedList(keyword, fieldTypeId, page);
+            pricingService.enrichMinPricesForFields(pageData.getItems());
             List<FieldType> activeFieldTypes = fieldService.findAllActiveFieldTypes();
             request.setAttribute("pageData", pageData);
             request.setAttribute("activeFieldTypes", activeFieldTypes);
@@ -83,7 +87,11 @@ public class PublicFieldServlet extends HttpServlet {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
                 return;
             }
+            FieldPricingSchedule pricingSchedule =
+                    pricingService.getPublicFieldPricingSchedule(field.getFieldTypeId());
+            field.setMinPrice(pricingSchedule.getMinPrice());
             request.setAttribute("field", field);
+            request.setAttribute("pricingSchedule", pricingSchedule);
             request.getRequestDispatcher(VIEW_DETAIL).forward(request, response);
         } catch (SQLException e) {
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);

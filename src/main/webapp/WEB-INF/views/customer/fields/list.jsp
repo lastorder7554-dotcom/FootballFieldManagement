@@ -131,10 +131,18 @@
                                             </c:choose>
                                         </p>
 
-                                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                                            <span class="status-badge status-field-active">
-                                                <i class="bi bi-check-circle-fill"></i>Đang hoạt động
-                                            </span>
+                                        <div class="pt-3 border-top d-flex justify-content-between align-items-center gap-2">
+                                            <div>
+                                                <span class="d-block text-muted-custom" style="font-size: 0.75rem;">Giá thuê tham khảo</span>
+                                                <c:choose>
+                                                    <c:when test="${not empty item.minPrice}">
+                                                        <span class="field-price-text">Từ <c:out value="${item.minPriceFormatted}" />/giờ</span>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <span class="small text-secondary fw-semibold">Chưa cập nhật giá</span>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                            </div>
                                             <a href="${pageContext.request.contextPath}/fields/detail?id=${item.id}"
                                                class="btn btn-brand btn-sm px-3">
                                                 Xem chi tiết <i class="bi bi-arrow-right ms-1"></i>

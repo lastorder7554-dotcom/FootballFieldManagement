@@ -1,12 +1,17 @@
 package com.football.model;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Thực thể ánh xạ bảng time_slots (Khung giờ hoạt động).
  */
 public class TimeSlot {
+
+    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter DATETIME_FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private Integer id;
     private String name;
@@ -84,6 +89,36 @@ public class TimeSlot {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getStartTimeFormatted() {
+        return startTime != null ? startTime.format(TIME_FMT) : "";
+    }
+
+    public String getEndTimeFormatted() {
+        return endTime != null ? endTime.format(TIME_FMT) : "";
+    }
+
+    public String getTimeRangeFormatted() {
+        if (startTime == null || endTime == null) {
+            return "";
+        }
+        return startTime.format(TIME_FMT) + " - " + endTime.format(TIME_FMT);
+    }
+
+    public long getDurationMinutes() {
+        if (startTime == null || endTime == null || !endTime.isAfter(startTime)) {
+            return 0L;
+        }
+        return Duration.between(startTime, endTime).toMinutes();
+    }
+
+    public String getCreatedAtFormatted() {
+        return createdAt != null ? createdAt.format(DATETIME_FMT) : "";
+    }
+
+    public String getUpdatedAtFormatted() {
+        return updatedAt != null ? updatedAt.format(DATETIME_FMT) : "";
     }
 
     @Override

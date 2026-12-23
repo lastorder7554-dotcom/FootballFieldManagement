@@ -281,7 +281,127 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 8. Hỗ trợ kiểm tra biểu mẫu phía Client cho các trang quản trị (Server luôn kiểm tra lại)
+    // 8. Gắn dữ liệu Modal Quản lý khung giờ (/admin/time-slots - Prompt 08)
+    function populateDeleteTimeSlotModal(btn) {
+        if (!btn) {
+            return;
+        }
+        const idInput = document.getElementById("deleteTimeSlotIdInput");
+        const nameEl = document.getElementById("deleteTimeSlotNameDisplay");
+        if (idInput) {
+            idInput.value = btn.getAttribute("data-ts-id") || "";
+        }
+        if (nameEl) {
+            nameEl.textContent = btn.getAttribute("data-ts-name") || "";
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#deleteTimeSlotModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateDeleteTimeSlotModal(btn);
+        });
+    });
+
+    const deleteTimeSlotModal = document.getElementById("deleteTimeSlotModal");
+    if (deleteTimeSlotModal) {
+        deleteTimeSlotModal.addEventListener("show.bs.modal", function (event) {
+            populateDeleteTimeSlotModal(event.relatedTarget);
+        });
+    }
+
+    function populateToggleTimeSlotModal(btn) {
+        if (!btn) {
+            return;
+        }
+        const idInput = document.getElementById("toggleTimeSlotIdInput");
+        const nameEl = document.getElementById("toggleTimeSlotNameDisplay");
+        const targetEl = document.getElementById("toggleTimeSlotTargetDisplay");
+        const current = btn.getAttribute("data-ts-status") || "ACTIVE";
+        if (idInput) {
+            idInput.value = btn.getAttribute("data-ts-id") || "";
+        }
+        if (nameEl) {
+            nameEl.textContent = btn.getAttribute("data-ts-name") || "";
+        }
+        if (targetEl) {
+            targetEl.textContent = current === "ACTIVE" ? "Ngừng sử dụng" : "Đang sử dụng";
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#toggleTimeSlotStatusModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateToggleTimeSlotModal(btn);
+        });
+    });
+
+    const toggleTimeSlotStatusModal = document.getElementById("toggleTimeSlotStatusModal");
+    if (toggleTimeSlotStatusModal) {
+        toggleTimeSlotStatusModal.addEventListener("show.bs.modal", function (event) {
+            populateToggleTimeSlotModal(event.relatedTarget);
+        });
+    }
+
+    // 9. Gắn dữ liệu Modal Quản lý bảng giá (/admin/pricing - Prompt 08)
+    function populateDeletePricingModal(btn) {
+        if (!btn) {
+            return;
+        }
+        const idInput = document.getElementById("deletePricingIdInput");
+        const labelEl = document.getElementById("deletePricingLabelDisplay");
+        if (idInput) {
+            idInput.value = btn.getAttribute("data-pr-id") || "";
+        }
+        if (labelEl) {
+            labelEl.textContent = btn.getAttribute("data-pr-label") || "";
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#deletePricingModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateDeletePricingModal(btn);
+        });
+    });
+
+    const deletePricingModal = document.getElementById("deletePricingModal");
+    if (deletePricingModal) {
+        deletePricingModal.addEventListener("show.bs.modal", function (event) {
+            populateDeletePricingModal(event.relatedTarget);
+        });
+    }
+
+    function populateTogglePricingModal(btn) {
+        if (!btn) {
+            return;
+        }
+        const idInput = document.getElementById("togglePricingIdInput");
+        const labelEl = document.getElementById("togglePricingLabelDisplay");
+        const targetEl = document.getElementById("togglePricingTargetDisplay");
+        const current = btn.getAttribute("data-pr-status") || "ACTIVE";
+        if (idInput) {
+            idInput.value = btn.getAttribute("data-pr-id") || "";
+        }
+        if (labelEl) {
+            labelEl.textContent = btn.getAttribute("data-pr-label") || "";
+        }
+        if (targetEl) {
+            targetEl.textContent = current === "ACTIVE" ? "Ngừng áp dụng" : "Đang áp dụng";
+        }
+    }
+
+    document.querySelectorAll('[data-bs-target="#togglePricingStatusModal"]').forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            populateTogglePricingModal(btn);
+        });
+    });
+
+    const togglePricingStatusModal = document.getElementById("togglePricingStatusModal");
+    if (togglePricingStatusModal) {
+        togglePricingStatusModal.addEventListener("show.bs.modal", function (event) {
+            populateTogglePricingModal(event.relatedTarget);
+        });
+    }
+
+    // 10. Hỗ trợ kiểm tra biểu mẫu phía Client cho các trang quản trị (Server luôn kiểm tra lại)
     document.querySelectorAll('form[data-admin-validate="true"]').forEach(function (form) {
         form.querySelectorAll(".form-control.is-invalid, .form-select.is-invalid").forEach(function (fieldEl) {
             fieldEl.addEventListener("input", function () {

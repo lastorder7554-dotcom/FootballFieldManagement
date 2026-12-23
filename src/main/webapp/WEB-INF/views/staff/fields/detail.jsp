@@ -133,6 +133,50 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Bảng tra cứu khung giờ và giá thuê (chỉ đọc cho Nhân viên) -->
+                    <div class="col-12">
+                        <div class="fa-card overflow-hidden">
+                            <div class="p-3 p-md-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <h3 class="h6 fw-bold text-dark mb-1">Bảng khung giờ &amp; giá thuê áp dụng (<c:out value="${field.fieldTypeName}" />)</h3>
+                                    <span class="small text-muted-custom">Thông tin tra cứu ca trực dành cho Nhân viên (chế độ chỉ đọc)</span>
+                                </div>
+                            </div>
+
+                            <c:choose>
+                                <c:when test="${empty pricingSchedule or not pricingSchedule.hasPricing}">
+                                    <div class="p-4 text-center text-muted-custom">
+                                        Chưa cập nhật giá thuê đang hoạt động cho loại sân này.
+                                    </div>
+                                </c:when>
+                                <c:otherwise>
+                                    <div class="table-responsive">
+                                        <table class="table fa-table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Khung giờ</th>
+                                                    <th>Thời gian</th>
+                                                    <th class="text-end">Ngày thường (T2 - T6)</th>
+                                                    <th class="text-end">Cuối tuần (T7 - CN)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <c:forEach var="row" items="${pricingSchedule.rows}">
+                                                    <tr>
+                                                        <td class="fw-semibold text-dark"><c:out value="${row.timeSlot.name}" /></td>
+                                                        <td><c:out value="${row.timeSlot.timeRangeFormatted}" /></td>
+                                                        <td class="text-end fw-semibold"><c:out value="${row.weekdayPriceFormatted}" /></td>
+                                                        <td class="text-end fw-bold text-green-dark"><c:out value="${row.weekendPriceFormatted}" /></td>
+                                                    </tr>
+                                                </c:forEach>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </div>
                 </div>
             </main>
 

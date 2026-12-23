@@ -44,15 +44,15 @@
             <i class="bi bi-dribbble"></i>
             <span class="mgmt-nav-text">Quản lý sân bóng</span>
         </a>
-        <a href="#" class="mgmt-nav-link" data-pending-feature="Quản lý khung giờ">
+        <a href="${pageContext.request.contextPath}/admin/time-slots"
+           class="mgmt-nav-link ${activeAdminMenu == 'timeSlots' ? 'active' : ''}">
             <i class="bi bi-clock"></i>
             <span class="mgmt-nav-text">Quản lý khung giờ</span>
-            <span class="mgmt-soon-pill">Chưa triển khai</span>
         </a>
-        <a href="#" class="mgmt-nav-link" data-pending-feature="Quản lý giá thuê">
+        <a href="${pageContext.request.contextPath}/admin/pricing"
+           class="mgmt-nav-link ${activeAdminMenu == 'pricing' ? 'active' : ''}">
             <i class="bi bi-tags"></i>
             <span class="mgmt-nav-text">Quản lý giá thuê</span>
-            <span class="mgmt-soon-pill">Chưa triển khai</span>
         </a>
 
         <!-- QUẢN LÝ ĐẶT SÂN & THANH TOÁN -->

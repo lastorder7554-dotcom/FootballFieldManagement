@@ -5,6 +5,7 @@ import com.football.model.FieldType;
 import com.football.model.FootballField;
 import com.football.service.FieldService;
 import com.football.service.FieldService.FieldPageResult;
+import com.football.service.PricingService;
 import com.football.util.CsrfUtil;
 import com.football.util.FlashMessageUtil;
 import com.football.util.PermissionUtil;
@@ -30,6 +31,7 @@ public class StaffFieldServlet extends HttpServlet {
     private static final String VIEW_DETAIL = "/WEB-INF/views/staff/fields/detail.jsp";
 
     private final FieldService fieldService = new FieldService();
+    private final PricingService pricingService = new PricingService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -95,6 +97,11 @@ public class StaffFieldServlet extends HttpServlet {
                 FlashMessageUtil.setError(request, "Không tìm thấy sân bóng theo yêu cầu.");
                 response.sendRedirect(request.getContextPath() + BASE_PATH);
                 return;
+            }
+            if (PermissionUtil.hasAllPermissions(request,
+                    PermissionConstants.TIME_SLOT_VIEW, PermissionConstants.PRICE_VIEW)) {
+                request.setAttribute("pricingSchedule",
+                        pricingService.getPublicFieldPricingSchedule(field.getFieldTypeId()));
             }
             request.setAttribute("field", field);
             request.getRequestDispatcher(VIEW_DETAIL).forward(request, response);
