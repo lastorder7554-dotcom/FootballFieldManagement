@@ -4,9 +4,12 @@ import com.football.config.DBConnection;
 import com.football.model.AuthUser;
 import com.football.model.FieldType;
 import com.football.model.FootballField;
+import com.football.model.TimeSlot;
 import com.football.service.AuthService;
+import com.football.service.AvailabilityService;
 import com.football.service.FieldService;
 import com.football.service.PricingService;
+import com.football.service.TimeSlotService;
 import com.football.util.CsrfUtil;
 import com.football.util.FlashMessageUtil;
 import com.football.util.SessionUtil;
@@ -32,6 +35,8 @@ public class HomeServlet extends HttpServlet {
     private final AuthService authService = new AuthService();
     private final FieldService fieldService = new FieldService();
     private final PricingService pricingService = new PricingService();
+    private final TimeSlotService timeSlotService = new TimeSlotService();
+    private final AvailabilityService availabilityService = new AvailabilityService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -44,16 +49,21 @@ public class HomeServlet extends HttpServlet {
 
         List<FootballField> featuredFields = Collections.emptyList();
         List<FieldType> activeFieldTypes = Collections.emptyList();
+        List<TimeSlot> activeTimeSlots = Collections.emptyList();
         try {
             featuredFields = fieldService.getFeaturedPublicFields(FEATURED_FIELD_LIMIT);
             pricingService.enrichMinPricesForFields(featuredFields);
             activeFieldTypes = fieldService.findAllActiveFieldTypes();
+            activeTimeSlots = timeSlotService.findAllActive();
         } catch (SQLException ignored) {
             // Nếu CSDL tạm thời chưa khởi động, trang chủ vẫn hiển thị bố cục chung kèm trạng thái danh sách rỗng
         }
 
         request.setAttribute("featuredFields", featuredFields);
         request.setAttribute("activeFieldTypes", activeFieldTypes);
+        request.setAttribute("activeTimeSlots", activeTimeSlots);
+        request.setAttribute("todayIso", availabilityService.getToday().toString());
+        request.setAttribute("maxDateIso", availabilityService.getMaxAllowedDate().toString());
 
         request.getRequestDispatcher("/WEB-INF/views/home.jsp").forward(request, response);
     }

@@ -30,6 +30,10 @@
                         <h2 class="h4 fw-bold text-dark mt-2 mb-0"><c:out value="${field.name}" /></h2>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
+                        <a href="${pageContext.request.contextPath}/fields/availability?fieldId=${field.id}"
+                           class="btn btn-brand-outline">
+                            <i class="bi bi-calendar3 me-1"></i>Xem lịch sân
+                        </a>
                         <a href="${pageContext.request.contextPath}/admin/fields?action=edit&amp;id=${field.id}"
                            class="btn btn-brand">
                             <i class="bi bi-pencil-square me-1"></i>Chỉnh sửa sân

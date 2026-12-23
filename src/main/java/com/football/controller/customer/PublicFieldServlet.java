@@ -5,6 +5,7 @@ import com.football.model.AuthUser;
 import com.football.model.FieldType;
 import com.football.model.FootballField;
 import com.football.service.AuthService;
+import com.football.service.AvailabilityService;
 import com.football.service.FieldService;
 import com.football.service.FieldService.FieldPageResult;
 import com.football.service.PricingService;
@@ -35,6 +36,7 @@ public class PublicFieldServlet extends HttpServlet {
 
     private final FieldService fieldService = new FieldService();
     private final PricingService pricingService = new PricingService();
+    private final AvailabilityService availabilityService = new AvailabilityService();
     private final AuthService authService = new AuthService();
 
     @Override
@@ -92,6 +94,8 @@ public class PublicFieldServlet extends HttpServlet {
             field.setMinPrice(pricingSchedule.getMinPrice());
             request.setAttribute("field", field);
             request.setAttribute("pricingSchedule", pricingSchedule);
+            request.setAttribute("todayIso", availabilityService.getToday().toString());
+            request.setAttribute("maxDateIso", availabilityService.getMaxAllowedDate().toString());
             request.getRequestDispatcher(VIEW_DETAIL).forward(request, response);
         } catch (SQLException e) {
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);

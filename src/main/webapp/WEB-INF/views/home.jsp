@@ -52,25 +52,26 @@
             </div>
         </section>
 
-        <!-- 9.2. Khu vực tìm kiếm sân nhanh -->
+        <!-- 9.2. Khu vực tìm kiếm sân nhanh (chuyển trực tiếp đến /fields/search) -->
         <section class="quick-search-wrapper mb-5" aria-label="Tìm kiếm sân bóng nhanh">
             <div class="container">
                 <div class="quick-search-card">
                     <jsp:include page="/WEB-INF/views/common/alert.jsp" />
 
-                    <form action="${pageContext.request.contextPath}/fields"
-                          method="get"
-                          data-ui-pending-form="Kiểm tra khung giờ sân trống"
-                          novalidate>
+                    <form action="${pageContext.request.contextPath}/fields/search"
+                          method="get">
                         <div class="row g-3 align-items-end">
                             <div class="col-12 col-md-4 col-lg-3">
                                 <label for="quickFieldType" class="form-label">
                                     <i class="bi bi-dribbble text-green-primary me-1"></i>Loại sân
                                 </label>
-                                <select id="quickFieldType" name="fieldType" class="form-select" required>
-                                    <option value="5">Sân 5 người</option>
-                                    <option value="7">Sân 7 người</option>
-                                    <option value="11">Sân 11 người</option>
+                                <select id="quickFieldType" name="fieldTypeId" class="form-select">
+                                    <option value="">Tất cả loại sân</option>
+                                    <c:forEach var="ft" items="${activeFieldTypes}">
+                                        <option value="${ft.id}">
+                                            <c:out value="${ft.name}" />
+                                        </option>
+                                    </c:forEach>
                                 </select>
                             </div>
 
@@ -80,26 +81,24 @@
                                 </label>
                                 <input type="date"
                                        id="quickBookingDate"
-                                       name="bookingDate"
+                                       name="date"
+                                       value="${todayIso}"
+                                       min="${todayIso}"
+                                       max="${maxDateIso}"
                                        class="form-control"
-                                       data-min-today="true"
                                        required>
-                                <div class="invalid-feedback">Vui lòng chọn ngày đặt sân từ hôm nay trở đi.</div>
                             </div>
 
                             <div class="col-12 col-md-4 col-lg-4">
                                 <label for="quickTimeSlot" class="form-label">
                                     <i class="bi bi-clock text-green-primary me-1"></i>Khung giờ dự kiến
                                 </label>
-                                <select id="quickTimeSlot" name="timeSlot" class="form-select" required>
-                                    <option value="06:00-07:00">Ca sáng: 06:00 - 07:00</option>
-                                    <option value="07:00-08:00">Ca sáng: 07:00 - 08:00</option>
-                                    <option value="16:00-17:00">Ca chiều: 16:00 - 17:00</option>
-                                    <option value="17:00-18:00" selected>Giờ vàng: 17:00 - 18:00</option>
-                                    <option value="18:00-19:00">Giờ vàng: 18:00 - 19:00</option>
-                                    <option value="19:00-20:00">Giờ vàng: 19:00 - 20:00</option>
-                                    <option value="20:00-21:00">Ca tối: 20:00 - 21:00</option>
-                                    <option value="21:00-22:00">Ca tối: 21:00 - 22:00</option>
+                                <select id="quickTimeSlot" name="startSlotId" class="form-select" required>
+                                    <c:forEach var="ts" items="${activeTimeSlots}">
+                                        <option value="${ts.id}">
+                                            <c:out value="${ts.timeRangeFormatted}" /> (<c:out value="${ts.name}" />)
+                                        </option>
+                                    </c:forEach>
                                 </select>
                             </div>
 
@@ -109,7 +108,6 @@
                                 </button>
                             </div>
                         </div>
-                        <div data-pending-feedback></div>
                     </form>
                 </div>
             </div>

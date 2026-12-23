@@ -42,6 +42,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link ${activeMenu == 'search' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/fields/search">
+                            Tìm sân trống
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link"
                            href="#"
                            data-pending-feature="Đặt sân trực tuyến">

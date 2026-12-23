@@ -100,8 +100,9 @@ src/main/webapp/
 
 | Đường dẫn (theo Context Path) | Phương thức | Quyền truy cập | Mô tả |
 | :--- | :--- | :--- | :--- |
-| `/`, `/home` | GET | Công khai | Trang chủ Football Arena (hiển thị tối đa 6 sân nổi bật kèm giá tham khảo từ CSDL) |
+| `/`, `/home` | GET | Công khai | Trang chủ Football Arena (tìm kiếm sân trống nhanh & tối đa 6 sân nổi bật kèm giá tham khảo) |
 | `/fields`, `/fields/detail` | GET | Công khai | Danh sách sân công khai (`9` sân/trang) & chi tiết sân kèm bảng giá Ngày thường / Cuối tuần |
+| `/fields/search`, `/fields/availability` | GET | Công khai (Staff/Admin xem thêm lịch sân bảo trì) | Tìm kiếm sân trống theo ngày/khung giờ liên tiếp & xem lịch từng khung giờ theo ngày |
 | `/uploads/fields/*` | GET | Công khai | Phục vụ hình ảnh sân bóng từ thư mục ngoài WAR (`D:/FootballFieldManagement/uploads/fields`) |
 | `/contact` | GET | Công khai | Trang liên hệ hỗ trợ |
 | `/login` | GET, POST | Công khai | Đăng nhập (POST kèm CSRF token) |
@@ -144,20 +145,21 @@ Cơ chế xem trước giao diện `/ui-preview` của Prompt 03 **đã được
 - **RBAC hai lớp (`web.xml` + `PermissionService`):** `EncodingFilter` → `AuthenticationFilter` → `AuthorizationFilter` (`SecurityConfig`), kết hợp `PermissionUtil` kiểm tra quyền nghiệp vụ và quyền sở hữu tài nguyên (`isResourceOwner`) tại Servlet/Service.
 - **Khác:** `PreparedStatement` cho mọi truy vấn, `c:out` khi hiển thị dữ liệu, `Cache-Control: no-store` cho trang bảo vệ, chống Open Redirect (`SecurityConfig.sanitizeInternalPath`), giới hạn đăng nhập sai (6 lần/5 phút theo IP + tên đăng nhập).
 
-Chi tiết luồng xác thực xem [docs/authentication.md](docs/authentication.md), ma trận phân quyền RBAC xem [docs/authorization.md](docs/authorization.md), đặc tả Quản lý loại sân bóng xem [docs/field-type-management.md](docs/field-type-management.md), đặc tả Quản lý sân bóng xem [docs/field-management.md](docs/field-management.md) và đặc tả Quản lý khung giờ & bảng giá xem [docs/pricing-management.md](docs/pricing-management.md).
+Chi tiết luồng xác thực xem [docs/authentication.md](docs/authentication.md), ma trận phân quyền RBAC xem [docs/authorization.md](docs/authorization.md), Quản lý loại sân xem [docs/field-type-management.md](docs/field-type-management.md), Quản lý sân bóng xem [docs/field-management.md](docs/field-management.md), Quản lý khung giờ & bảng giá xem [docs/pricing-management.md](docs/pricing-management.md) và Tìm kiếm & kiểm tra sân trống xem [docs/field-availability.md](docs/field-availability.md).
 
 ### 4.5. Kết quả kiểm thử (đã chạy thực tế)
 
 - **Prompt 04 (Xác thực):** **30/30** kịch bản `TC01–TC30` đạt trên Tomcat 9 và MariaDB.
-- **Prompt 05 (Phân quyền RBAC):** **20/20** kịch bản `TC01–TC20` đạt (gồm kiểm thử trình duyệt thực tế cho `TC01–TC18` và kiểm thử đơn vị Java 17 cho `TC19–TC20`).
-- **Prompt 06 (Quản lý loại sân bóng – `/admin/field-types`):** Đã hoàn thành CRUD đầy đủ, tìm kiếm theo từ khóa, lọc trạng thái, phân trang `10` bản ghi/trang, đổi trạng thái và bảo vệ xóa khi đang được sân bóng sử dụng; đạt kiểm thử tích hợp trình duyệt + Tomcat 9 + MariaDB (`TC01–TC25`).
-- **Prompt 07 (Quản lý sân bóng – `/admin/fields`, `/staff/fields`, `/fields`):** **35/35** kịch bản `TC01–TC35` đạt trên JDK 17 + Tomcat 9.0.125 + MariaDB 10.11.16 + Trình duyệt thực tế.
-- **Prompt 08 (Quản lý khung giờ & Bảng giá thuê sân – `/admin/time-slots`, `/admin/pricing`):** Biên dịch thành công **55 file Java** (`mvn clean package`) và **40/40 file JSP** qua trình biên dịch Jasper `JspC` của Tomcat 9 (`0` lỗi); đạt **6/6** kiểm thử đơn vị & bảo mật (`UT01–UT06`: định dạng tiền `BigDecimal`, chống khung giờ ngược/qua đêm, chống giá `<= 0`, phân loại `WEEKDAY`/`WEEKEND` từ `LocalDate`, phân quyền `STAFF` chỉ đọc và kiểm tra CSRF `HTTP 403`). File migration `database/migrations/20261223_prompt08_time_slots_and_pricing_rules.sql` đã sẵn sàng để thực thi khi bật MariaDB trên XAMPP.
+- **Prompt 05 (Phân quyền RBAC):** **20/20** kịch bản `TC01–TC20` đạt.
+- **Prompt 06 (Quản lý loại sân bóng – `/admin/field-types`):** **25/25** kịch bản `TC01–TC25` đạt trên Tomcat 9 + MariaDB.
+- **Prompt 07 (Quản lý sân bóng – `/admin/fields`, `/staff/fields`, `/fields`):** **35/35** kịch bản `TC01–TC35` đạt trên JDK 17 + Tomcat 9.0.125 + MariaDB 10.11.16 + Trình duyệt.
+- **Prompt 08 (Quản lý khung giờ & Bảng giá – `/admin/time-slots`, `/admin/pricing`):** Đã thực thi migration `pricing_rules` (`16` khung giờ, `96` bảng giá mẫu), đạt **16/16** kiểm thử đơn vị + tích hợp MariaDB và kiểm tra giao diện trực tiếp trên Tomcat 9.
+- **Prompt 09 (Tìm kiếm & Kiểm tra sân trống – `/fields/search`, `/fields/availability`):** Biên dịch thành công **60 file Java** (`mvn clean package`) và **42/42 file JSP** (`JspC`), đạt toàn bộ **17 kịch bản** kiểm thử tích hợp trên MariaDB và **5/5** nhóm kiểm thử trình duyệt trên Tomcat 9.
 
 ### 4.6. Chức năng chưa triển khai
 
 - Quên mật khẩu, OTP, đăng nhập mạng xã hội, xác thực hai yếu tố.
-- Triển khai kiểm tra lịch trống & đặt sân trực tuyến, quản lý đơn đặt sân, thanh toán, quản lý tài khoản, chỉnh sửa hồ sơ cá nhân/đổi mật khẩu và thống kê doanh thu thực tế ở các prompt tiếp theo.
+- Tạo và quản lý đơn đặt sân trực tuyến (Prompt 10+), thanh toán, quản lý tài khoản, chỉnh sửa hồ sơ cá nhân/đổi mật khẩu và thống kê doanh thu thực tế.
 
 ## 5. Thiết kế Cơ sở dữ liệu (`quan_ly_san_bong`) & Kết nối JDBC
 

@@ -29,7 +29,11 @@
                         </jsp:include>
                         <h2 class="h4 fw-bold text-dark mt-2 mb-0"><c:out value="${field.name}" /></h2>
                     </div>
-                    <div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="${pageContext.request.contextPath}/fields/availability?fieldId=${field.id}"
+                           class="btn btn-brand-outline">
+                            <i class="bi bi-calendar3 me-1"></i>Xem lịch sân theo ngày
+                        </a>
                         <a href="${pageContext.request.contextPath}/staff/fields"
                            class="btn btn-outline-secondary">
                             <i class="bi bi-arrow-left me-1"></i>Quay lại danh sách

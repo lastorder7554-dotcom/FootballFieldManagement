@@ -167,12 +167,30 @@
                     </div>
 
                     <div class="fa-card p-4">
-                        <h3 class="h6 fw-bold text-dark mb-2">Đặt lịch sân trực tuyến</h3>
+                        <h3 class="h6 fw-bold text-dark mb-2">Kiểm tra lịch sân trống theo ngày</h3>
                         <p class="small text-muted-custom mb-3">
-                            Chức năng kiểm tra khung giờ trống theo ngày và tạo đơn đặt sân trực tuyến sẽ được triển khai ở bước tiếp theo.
+                            Chọn ngày để xem chi tiết khung giờ còn trống, khung giờ đã đặt và đơn giá tương ứng.
                         </p>
 
-                        <button type="button" class="btn btn-brand w-100 mb-2" disabled aria-disabled="true">
+                        <form action="${pageContext.request.contextPath}/fields/availability" method="get" class="mb-3">
+                            <input type="hidden" name="fieldId" value="${field.id}">
+                            <div class="mb-2">
+                                <label for="detailCheckDate" class="form-label small">Ngày đá bóng</label>
+                                <input type="date"
+                                       id="detailCheckDate"
+                                       name="date"
+                                       value="${todayIso}"
+                                       min="${todayIso}"
+                                       max="${maxDateIso}"
+                                       class="form-control"
+                                       required>
+                            </div>
+                            <button type="submit" class="btn btn-brand w-100">
+                                <i class="bi bi-calendar3 me-1"></i>Xem lịch sân theo ngày
+                            </button>
+                        </form>
+
+                        <button type="button" class="btn btn-brand-outline w-100 mb-2" disabled aria-disabled="true">
                             <i class="bi bi-calendar-check me-1"></i>Đặt sân trực tuyến (Đang hoàn thiện)
                         </button>
                         <a href="${pageContext.request.contextPath}/fields" class="btn btn-outline-secondary w-100">
